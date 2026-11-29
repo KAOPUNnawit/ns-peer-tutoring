@@ -198,6 +198,28 @@ sg-mgmt           sgd      16  0.20 0.45 0.85 1.00  w=2200
 sg-horner         sgd      23  0.58 0.40 1.00 0.85
 sg-ocsym          sgd      25  0.58 0.30 0.98 1.00
 sg-plr            sgd      27  0.58 0.30 0.98 1.00
+
+# T · Radiologic anatomy of head & neck (691118, 59 pages; src-pdf/hnimg.pdf)
+hn-caldwell       hnimg    9   0.371 0.256 0.764 0.970  w=2880
+hn-towne          hnimg    10  0.381 0.248 0.774 0.989  w=2880
+hn-waters         hnimg    11  0.374 0.253 0.768 0.936  w=2880
+hn-ctwin          hnimg    18  0.028 0.026 0.969 0.981 m=0.028,0.026,0.644,0.105
+hn-skullap        hnimg    25  0.344 0.139 0.993 0.954  w=2880
+hn-skulllat       hnimg    26  0.281 0.097 0.997 0.940 m=0.281,0.093,0.358,0.196 m=0.281,0.310,0.358,0.741
+hn-sella          hnimg    27  0.306 0.194 0.958 0.949 m=0.306,0.343,0.339,0.755  w=2880
+hn-orbitxr        hnimg    33  0.080 0.218 0.993 0.926 m=0.080,0.218,0.208,0.515 m=0.080,0.604,0.272,0.926
+hn-orbitct        hnimg    34  0.000 0.199 1.000 0.926
+hn-orbitcor       hnimg    35  0.024 0.128 0.986 0.931 m=0.024,0.130,0.389,0.209 m=0.024,0.209,0.208,0.237 m=0.024,0.505,0.212,0.931
+hn-temporal       hnimg    40  0.031 0.218 0.986 0.926
+hn-sinusxr        hnimg    44  0.019 0.269 0.986 0.931
+hn-omu            hnimg    45  0.288 0.215 0.979 0.912  w=2880
+hn-sinusax        hnimg    46  0.000 0.306 1.000 0.856 m=0.796,0.754,1.000,0.856
+hn-pharynx        hnimg    49  0.243 0.407 0.979 0.929
+hn-nasoph         hnimg    51  0.424 0.236 0.986 0.894  w=2880
+hn-neckxr         hnimg    55  0.392 0.211 0.938 0.958  w=2880
+hn-larsag         hnimg    56  0.378 0.227 0.927 0.917  w=2880
+hn-larcor         hnimg    57  0.434 0.294 0.903 0.933  w=2880
+
 # ---- past papers: AC81 spot test (one crop per station) ----
 s81-01 ac81s 2 0.50 0.03 1.00 1.00 w=2400 trim
 s81-02 ac81s 3 0.50 0.03 1.00 1.00 w=2400 trim

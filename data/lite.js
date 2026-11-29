@@ -6,6 +6,7 @@
      '## Heading'        small group label            '! text'   exam trap / past-paper note
      '| a | b |'         table row (first row = head)  '= text'   centered equation
      '@F1' '@F2'         place that figure here; figures not placed go to a column beside the text
+     '@row 1 2 3'        place figures 1, 2 and 3 side by side in one row
      '@X1'               place that flow widget        {{...}}    cloze blank (keep 3–8 per card, key ideas only)
      '@flow:name'        an interactive chart from src/flows*.js
      '---'               what follows goes full width under the text and figure columns */
@@ -35,6 +36,7 @@
       else if (k === '! ') out.push('<p class="lt-trap">' + inl(t) + '</p>');
       else if (k === '= ') out.push('<div class="eqn">' + inl(t) + '</div>');
       else if (/^@F\d+$/.test(b)) { var i = +b.slice(2) - 1; if (!F[i]) throw new Error('no figure ' + b); used[i] = 1; out.push(F[i]); }
+      else if (/^@row( \d+)+$/.test(b)) out.push('<div class="scanrow">' + b.slice(5).split(' ').map(function (n) { if (!F[n - 1]) throw new Error('no figure ' + n + ' in ' + b); used[n - 1] = 1; return F[n - 1]; }).join('') + '</div>');
       else if (/^@flow:\w+$/.test(b)) out.push('<div class="flowx" data-flow="' + b.slice(6) + '"></div>');
       else if (/^@X\d+$/.test(b)) { var j = +b.slice(2) - 1; if (!X[j]) throw new Error('no flow ' + b); out.push(X[j]); }
       else out.push('<p class="lt-p">' + inl(b) + '</p>');
@@ -1095,4 +1097,86 @@ S_('Y-C5', [
   '- Same eye constricts = direct · other eye = {{consensual}}',
   '> Horner removes the sympathetic {{dilator}} tone → small pupil',
   '> The parasympathetic constrictor path is untouched → light reflex {{preserved}}'
+]);
+
+/* ---------- T · Head & neck imaging ---------- */
+S_('T-C1', [
+  '> Many overlapping lines in 2D → largely replaced by {{CT}} and MRI',
+  '- Still helps for: skull fracture, {{foreign body}}, screening for sinusitis, bone defects of metabolic and endocrine disease',
+  '- Cheap, everywhere, no preparation, relatively low dose · misses skull-base and complex face fractures',
+  '| View | Beam | Shows best |',
+  '| Caldwell | PA, 15° caudal | {{frontal}} sinus, orbital fractures |',
+  '| Towne | AP, 30° caudal | {{occipital}} bone, mandible |',
+  '| Water’s | PA, chin raised | {{facial}} fractures, paranasal sinuses |',
+  '---',
+  '@row 1 2 3'
+]);
+S_('T-C2', [
+  '## CT',
+  '> Cross-sections see through superimposed structures · contrast shows {{vascularity}} and vessels',
+  '> First choice for the bony orbit and visual pathway, the {{skull base}} and the temporal bone · best for the nose and sinuses',
+  '- Post-processing: windowing (soft tissue / bone), multiplanar reconstruction (MPR), volume rendering (VRT, 3D)',
+  '- Fast, widely available · but cost, high {{radiation}}, contrast for soft tissue',
+  '## MRI',
+  '> Magnetic field + gradients + {{radiofrequency}} waves → no X-rays',
+  '> Best soft-tissue contrast → first choice for the {{optic pathway}} and soft tissue of face and neck',
+  '- Flow-sensitive → major vessels without contrast · slow, expensive',
+  '! Contraindicated: cardiac {{pacemaker}}, ear implant, claustrophobia'
+]);
+S_('T-C3', [
+  '- Calvarium: frontal, parietal, temporal, occipital, ethmoid, sphenoid · face: maxilla, mandible, zygomatic, palatine, lacrimal, vomer, nasal, inferior turbinate',
+  '## AP film',
+  '> Midline: crista galli above the nasal {{septum}} · orbits each side · maxillary sinuses below them',
+  '> Lesser wing of sphenoid = line across the upper orbit · {{greater}} wing = oblique line across its lateral part',
+  '## Lateral film',
+  '> Frontal, ethmoid, sphenoid and maxillary sinuses in front · mastoid air cells behind the {{condyle}} of the mandible',
+  '> Sella turcica: tuberculum sellae in front, {{dorsum}} sellae behind, clinoid processes above',
+  '> {{Clivus}} slopes down and back behind the sella · sphenoid sinus lies {{under}} the sella'
+]);
+S_('T-C4', [
+  '- Cone: base at the eyelids, apex posteromedial · the two orbital axes diverge about {{45}}°',
+  '| Wall | Mainly | Neighbour |',
+  '| Roof | frontal bone (+ a little sphenoid) | anterior cranial fossa |',
+  '| Medial | ethmoid = lamina {{papyracea}} | ethmoid air cells, nasal cavity |',
+  '| Floor | {{maxilla}} (+ zygomatic, palatine) | {{maxillary}} sinus |',
+  '| Lateral | zygomatic + {{greater wing}} of sphenoid | temporal fossa |',
+  '> Apex = optic canal in the {{lesser wing}} of sphenoid',
+  '> Axial and coronal CT: four recti around the optic nerve sheath complex · levator and superior rectus lie together on top',
+  '! Thin medial wall → ethmoid infection spreads into the orbit · blow-out fracture drops through the floor'
+]);
+S_('T-C5', [
+  '> Petrous part (Latin {{petrosus}} = stone-like) = pyramid of the temporal bone → holds the middle ear, inner ear and internal auditory canal',
+  '- Middle ear: epitympanum (attic, above the drum) · {{mesotympanum}} (level of the drum) · hypotympanum (below)',
+  '- Inner ear, outside in: bony labyrinth → perilymphatic space → {{membranous}} labyrinth',
+  '> Dense bone around tiny air spaces → CT read in a {{bone window}}',
+  '> Axial CT, lateral → {{medial}}: external auditory canal → middle ear (malleus head) → cochlea in front, semicircular canals behind → internal auditory canal',
+  '- Middle ear opens back into the mastoid antrum → mastoid air cells'
+]);
+S_('T-C6', [
+  '- Nasal cavity: palate → skull base, split by the septum; nares in front, {{choanae}} behind → nasopharynx',
+  '> Caldwell → frontal + ethmoid sinuses · Water’s → {{maxillary}} sinuses',
+  '> Best test for the nasal cavity and sinuses = {{CT}} (bone window)',
+  '> Coronal CT: ethmoidal bulla above, middle concha medial → {{hiatus semilunaris}} → ostiomeatal unit',
+  '! Ostiomeatal unit drains the frontal, {{anterior}} ethmoidal and {{maxillary}} sinuses → one blockage, three sinuses',
+  '- Sphenoid sinus: under the sella, seen on the lateral film and axial or sagittal CT'
+]);
+S_('T-C7', [
+  '> Fibromuscular tube: skull base → lower border of the {{cricoid}} cartilage → cervical oesophagus',
+  '| Part | From → to | Landmarks |',
+  '| Nasopharynx | skull base → {{soft palate}} | Eustachian tube opening, torus tubarius, Rosenmüller fossa |',
+  '| Oropharynx | palate → valleculae and base of tongue (at the {{hyoid}}) | vallecula |',
+  '| Hypopharynx | pharyngoepiglottic fold → cervical oesophagus | pyriform sinuses |',
+  '> Torus tubarius = cartilage bump over the tube opening → Rosenmüller fossa sits {{behind}} it',
+  '- Pyriform sinus = {{anterolateral}} recess of the hypopharynx, beside the larynx',
+  '! Rosenmüller fossa = commonest site of {{nasopharyngeal}} carcinoma'
+]);
+S_('T-C8', [
+  '> Larynx: epiglottis → lower border of the {{cricoid}} cartilage → continues as the trachea',
+  '| Level | Extent | Holds |',
+  '| Supraglottis | epiglottis → just above the vocal cords | epiglottis, {{vestibular}} (false) folds |',
+  '| Glottis | the vocal folds and the gap between them | true vocal cords |',
+  '| Subglottis | just under the vocal cords → trachea | narrowest airway in young children |',
+  '> CT, top → down: false cord → laryngeal {{ventricle}} (air slit) → true cord',
+  '! The fold {{below}} that slit is the true vocal cord',
+  '- Arytenoids sit at the back; the vocal folds run from them forward to the {{thyroid}} cartilage'
 ]);

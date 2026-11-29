@@ -626,4 +626,27 @@
     Y5: ['Pupillary light reflex ใช้ CN II (ขาเข้า) → CN III parasympathetic (ขาออก)', 'Horner เสียเฉพาะ sympathetic (dilator) → <b>direct light reflex ยังปกติ (ไม่เสีย)</b>'],
     Y6: ['ฉายไฟตาขวา → ดูตาขวาหด (direct reflex): ขาเข้า = right CN II · ขาออก (efferent) = <b>right oculomotor nerve (CN III)</b>']
   });
+  /* ---------- T · Head & neck imaging (handout checks) ---------- */
+  add({
+    T1: ["<b>Water's view</b> PA เงยคาง → petrous ridge ลงไปใต้ maxillary sinus → เห็นไซนัสและกระดูกหน้าชัด", "Caldwell = frontal/ethmoid + orbit · Towne = occipital + mandible"],
+    T2: ['AP เอียงลำแสง 30° ไปทางเท้า = <b>Towne\'s view</b> → ดู <b>occipital bone และ mandible</b>', "Caldwell (PA 15°) = frontal sinus/orbit · Water's (เงยคาง) = หน้าและ maxillary sinus"],
+    T3: ['X-ray กะโหลกยังใช้กับ <b>กระดูกแตก, สิ่งแปลกปลอม, คัดกรองไซนัส, กระดูกบางจากโรค metabolic</b>', 'เนื้องอก soft tissue ที่คอต้องใช้ <b>CT หรือ MRI</b>'],
+    T4: ['<b>CT</b> = first choice ของ bony orbit, visual pathway, skull base, temporal bone', 'MRI เหมาะกับ soft tissue และ optic pathway มากกว่า'],
+    T5: ['MRI: <b>soft tissue ดีสุด + ไม่มีรังสี</b> + เห็นหลอดเลือดโดยไม่ฉีดสี', 'ข้อเสีย นาน แพง · ห้ามใน pacemaker, ear implant, กลัวที่แคบ · กระดูกดูด้วย CT ดีกว่า'],
+    T6: ['<b>VRT</b> (volume rendering) = ภาพ 3 มิติ เช่น กระดูกหน้าแตกซับซ้อน', 'MPR = ตัดระนาบ coronal/sagittal · window = เลือกช่วง HU ที่แสดง'],
+    T7: ['Sella turcica: หน้า = tuberculum sellae · <b>หลัง = dorsum sellae</b> (ปลายเป็น posterior clinoid)', 'Clivus ลาดลงต่อจาก dorsum · anterior clinoid มาจาก lesser wing'],
+    T8: ['Sella อยู่บน body ของ sphenoid → ใต้ sella คือ <b>sphenoid sinus</b>', 'เป็นทางผ่าตัด pituitary แบบ transsphenoidal'],
+    T9: ['Medial wall = <b>lamina papyracea ของ ethmoid</b> (บางเหมือนกระดาษ)', 'Ethmoid sinusitis ลามเข้า orbit ได้ → orbital cellulitis'],
+    T10: ['Optic canal อยู่ใน <b>lesser wing</b> ของ sphenoid (CN II + ophthalmic a.)', 'Superior orbital fissure อยู่ระหว่าง lesser กับ greater wing'],
+    T11: ['Floor = maxilla = หลังคาของ <b>maxillary sinus</b>', 'แรงกระแทกลูกตา → floor แตกลง → เนื้อเยื่อ orbit ห้อยลงในไซนัส'],
+    T12: ['<b>Petrous part</b> (petrosus = หิน) มีหูชั้นกลาง หูชั้นใน และ IAC', 'ดูด้วย CT bone window'],
+    T13: ['<b>Epitympanum (attic)</b> อยู่เหนือระดับแก้วหู มี head of malleus + body of incus', 'Mesotympanum ระดับแก้วหู · hypotympanum ใต้แก้วหู'],
+    T14: ['Ostiomeatal unit ระบาย <b>frontal + anterior ethmoid + maxillary</b>', 'Posterior ethmoid และ sphenoid ระบายทางด้านหลัง ไม่ผ่าน OMU'],
+    T15: ['<b>CT</b> (bone window, axial + coronal) ดีที่สุดสำหรับจมูกและไซนัส', "Water's และ Caldwell ใช้แค่คัดกรอง"],
+    T16: ['Rosenmüller fossa = ซอกด้านข้างของ <b>nasopharynx</b> หลัง torus tubarius', 'ที่เกิด nasopharyngeal carcinoma บ่อยที่สุด'],
+    T17: ['Pharynx จบที่<b>ขอบล่างของ cricoid</b> (≈ C6) → ต่อเป็น cervical esophagus', 'Hyoid = ขอบล่างของ oropharynx'],
+    T18: ['Pyriform sinus = ซอกด้านหน้า-ข้างของ <b>hypopharynx</b> สองข้างของ larynx', 'ก้างปลาติดบ่อย และเป็นที่ซ่อนมะเร็ง hypopharynx'],
+    T19: ['บนลงล่าง: vestibular (false) fold → <b>laryngeal ventricle</b> → vocal (true) fold', 'Rima glottidis = ช่องระหว่าง vocal fold สองข้าง'],
+    T20: ['<b>Subglottis</b> = ใต้ vocal cord ลงไปถึง trachea', 'Supraglottis = epiglottis ถึงเหนือ vocal cord · glottis = vocal fold และช่องระหว่างกัน']
+  });
 })(window.THAI_Q = window.THAI_Q || {});

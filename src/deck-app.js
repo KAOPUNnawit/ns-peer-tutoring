@@ -121,7 +121,7 @@
       return '<button type="button" class="station" data-sec="' + si + '"><span class="k">' + s.id + ' &#183; ' + s.kind + (spg ? ' &#183; p. ' + spg : '') + '</span><b>' + s.short + '</b><span>' + c.q + ' questions &#183; ' + c.core + ' core</span></button>';
     }).join('');
     var nc = 0; S.forEach(function (s) { nc += counts(s).c; });
-    return '<article class="card secard"><div class="eyebrow"><span class="chip kind">Peer support 82</span><span class="chip">NS I &#183; Anatomy, physiology &amp; physics</span><span class="chip">22 topics</span><span class="sp"></span>' + pdfBadge(1, true) + '</div>' +
+    return '<article class="card secard"><div class="eyebrow"><span class="chip kind">Peer support 82</span><span class="chip">NS I &#183; Anatomy, physiology &amp; physics</span><span class="chip">23 topics</span><span class="sp"></span>' + pdfBadge(1, true) + '</div>' +
       '<h2>NS I: Nervous System Anatomy, Physiology &amp; Physics</h2>' +
       '<div class="coverline"><div class="counts"><div><b>' + nc + '</b><span>concepts</span></div><div><b>' + tot + '</b><span>questions</span></div></div>' +
       '<div class="qrs"><a class="qrlink" href="https://kaopunnawit.github.io/ns-peer-tutoring/"><small class="qrcap">Scan to open the interactive deck</small><img src="img/qr-site.svg" width="112" height="112" alt="QR code for kaopunnawit.github.io/ns-peer-tutoring"><span>kaopunnawit.github.io/ns-peer-tutoring</span></a>' +

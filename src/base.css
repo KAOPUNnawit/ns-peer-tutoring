@@ -164,6 +164,7 @@ button, input { font: inherit; color: inherit; }
 .scan figcaption .src::before { content: "\00B7  "; }
 .scan figcaption.srconly .src::before { content: none; }
 .scanrow { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; align-items: start; min-width: 0; }
+.scanrow .scan figcaption .src { white-space: normal; }
 .qfig .scan { max-width: 760px; }
 .qfig .scan.tall { max-width: 560px; }
 

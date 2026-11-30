@@ -175,6 +175,7 @@ button, input { font: inherit; color: inherit; }
 .scan figcaption .src::before { content: "\00B7  "; }
 .scan figcaption.srconly .src::before { content: none; }
 .scanrow { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; align-items: start; min-width: 0; }
+.scanrow .scan figcaption .src { white-space: normal; }
 .qfig .scan { max-width: 760px; }
 .qfig .scan.tall { max-width: 560px; }
 
@@ -514,7 +515,8 @@ window.CVS = {
     ear: 'Ear slides',
     anshn: 'ANS of head &amp; neck slides',
     sound: 'Physics of sound &amp; hearing 2026 slides',
-    sgd: 'SGD wrap-up slides'
+    sgd: 'SGD wrap-up slides',
+    hnimg: 'H&amp;N imaging slides'
   },
 
   cloze: function (h) { return String(h).replace(/\{\{([\s\S]*?)\}\}/g, '<span class="cz">$1</span>'); },
@@ -654,6 +656,25 @@ CVS.dims = {
   "gr-rabbit1": [1100, 720],
   "gr-rabbit2": [1100, 720],
   "gr-raynaud": [576, 378],
+  "hn-caldwell": [808, 1100],
+  "hn-ctwin": [1100, 837],
+  "hn-larcor": [1077, 1100],
+  "hn-larsag": [1100, 1037],
+  "hn-nasoph": [1100, 965],
+  "hn-neckxr": [1072, 1100],
+  "hn-omu": [1100, 832],
+  "hn-orbitcor": [1100, 689],
+  "hn-orbitct": [1100, 600],
+  "hn-orbitxr": [1100, 640],
+  "hn-pharynx": [1060, 563],
+  "hn-sella": [1100, 955],
+  "hn-sinusax": [1100, 454],
+  "hn-sinusxr": [1100, 564],
+  "hn-skullap": [1100, 1036],
+  "hn-skulllat": [1031, 910],
+  "hn-temporal": [1100, 612],
+  "hn-towne": [778, 1100],
+  "hn-waters": [846, 1100],
   "lb-achsux": [1100, 426],
   "lb-anodal": [1100, 825],
   "lb-cap": [864, 940],
@@ -1203,6 +1224,122 @@ CVS.add({ id: 'Y', short: 'SGD cases', title: 'SGD Wrap-Up: Lumbar Disc Herniati
     html: CVS.fig('sg-horner', 'Ptosis, miosis, anhidrosis.', 'sgd', 23) + CVS.fig('sg-ocsym', 'Right oculosympathetic pathway.', 'sgd', 25) },
   { t: 'c', id: 'Y-C5', title: 'Why the light reflex is preserved in Horner', src: 'SGD p.27–28',
     html: CVS.fig('sg-plr', 'Pupillary light reflex pathway.', 'sgd', 27) }
+]});
+
+/* Section T: Radiologic anatomy of head & neck (691118 Radiologic Anatomy of Head and Neck 2569.pdf, 59 pages).
+   No past-paper or lecture-quiz items are keyed to this handout yet, so its questions are handout checks:
+   MCQs written from the slides, each answer cited to its slide. Options are written answer first (shuffled by CVS.add). */
+CVS.add({ id: 'T', short: 'H&N imaging', title: 'Radiologic Anatomy of Head &amp; Neck', kind: 'Lecture',
+  blurb: 'Plain film, CT and MRI and what each shows best; Caldwell, Towne and Water’s views; skull and sella on film; orbit walls on CT; the temporal bone; the sinuses and the ostiomeatal unit; the three parts of the pharynx and the three levels of the larynx.',
+  items: [
+  { t: 'c', id: 'T-C1', title: 'Plain film: where it still helps, and the three special skull views', src: 'H&amp;N imaging p.5–11',
+    html: CVS.fig('hn-caldwell', 'Caldwell’s view.', 'hnimg', 9) + CVS.fig('hn-towne', 'Towne’s view.', 'hnimg', 10) + CVS.fig('hn-waters', 'Water’s view.', 'hnimg', 11) },
+  { t: 'q', id: 'T1', src: 'Handout check', core: true,
+    q: 'Which plain skull view is best for the maxillary sinuses and facial fractures?',
+    o: ['Water’s view', 'Caldwell’s view', 'Towne’s view', 'Lateral skull view', 'AP skull view'], a: 0,
+    ex: 'Water’s view is taken PA with the chin raised, which throws the dense petrous ridges below the maxillary sinuses, so the sinuses and facial bones are seen clearly. Caldwell’s view shows the frontal and ethmoid sinuses and the orbits; Towne’s view shows the occipital bone and mandible. (H&amp;N imaging slides, p.11 and p.44.)' },
+  { t: 'q', id: 'T2', src: 'Handout check',
+    q: 'This AP skull radiograph was taken with the beam angled 30° towards the feet. What is this view mainly used to look at?',
+    fig: CVS.fig('hn-towne', 'Skull radiograph, AP with the beam angled 30° caudally.', 'hnimg', 10),
+    o: ['Occipital bone and mandible', 'Frontal sinus and orbital fractures', 'Facial bones and maxillary sinuses', 'Sella turcica and clivus', 'Nasal septum and nasal bones'], a: 0,
+    ex: 'An AP film with the beam tilted 30° caudally is Towne’s view: it opens out the back of the skull, so it is used for the occipital bone and the mandible. Caldwell’s view (PA, 15°) is for the frontal sinus and orbit; Water’s view (chin up) is for the face and maxillary sinuses. (H&amp;N imaging slides, p.10.)' },
+  { t: 'q', id: 'T3', src: 'Handout check',
+    q: 'Plain skull radiography has been largely replaced by CT and MRI. Which of the following is NOT one of its remaining uses listed in the lecture?',
+    o: ['Staging a soft-tissue tumour of the neck', 'Skull fracture', 'Foreign body', 'Screening for paranasal sinusitis', 'Bone defects in metabolic and endocrine disorders'], a: 0,
+    ex: 'Plain films are still helpful for skull fractures, foreign bodies, screening for sinusitis and the bone defects of some metabolic and endocrine diseases. They are two-dimensional and show soft tissue poorly, so a neck soft-tissue tumour needs CT or MRI. (H&amp;N imaging slides, p.5–6.)' },
+
+  { t: 'c', id: 'T-C2', title: 'CT and MRI: what each shows best', src: 'H&amp;N imaging p.12–21',
+    html: CVS.fig('hn-ctwin', 'CT: the same scan in two windows, a coronal reconstruction and volume rendering of a facial fracture.', 'hnimg', 18) },
+  { t: 'q', id: 'T4', src: 'Handout check', core: true,
+    q: 'Which modality is the primary imaging study for the bony orbit, the skull base and the temporal bone?',
+    o: ['CT', 'MRI', 'Plain radiograph', 'Ultrasound', 'Bone scintigraphy'], a: 0,
+    ex: 'CT gives cross-sections with fine bone detail, so it is the primary study for the bony orbit and visual pathway, the skull base and the temporal bone, and the best assessment of the nasal cavity and sinuses. MRI is preferred for soft tissue and the optic pathway. (H&amp;N imaging slides, p.13.)' },
+  { t: 'q', id: 'T5', src: 'Handout check', core: true,
+    q: 'Which is an advantage of MRI over CT in the head and neck?',
+    o: ['Better soft-tissue contrast without ionising radiation', 'Shorter scanning time', 'Lower cost', 'Safe with a cardiac pacemaker', 'Finer detail of the bony skull base'], a: 0,
+    ex: 'MRI uses a magnetic field, gradients and radiofrequency waves: excellent soft-tissue contrast, flow-sensitive (vessels without contrast), multiplanar, and no ionising radiation. It is slower and more expensive than CT, and a cardiac pacemaker, ear implant or claustrophobia is a contraindication. (H&amp;N imaging slides, p.20–21.)' },
+  { t: 'q', id: 'T6', src: 'Handout check',
+    q: 'Which CT post-processing technique turns the scan into a 3D picture of the facial skeleton?',
+    o: ['Volume rendering technique (VRT)', 'Multiplanar reconstruction (MPR)', 'Bone window', 'Soft tissue window', 'Contrast enhancement'], a: 0,
+    ex: 'Volume rendering builds a 3D surface image from the stack of slices, useful for complex facial fractures. Multiplanar reconstruction re-slices the same data into coronal and sagittal planes, and windowing chooses which CT numbers appear as grey. (H&amp;N imaging slides, p.16–18.)' },
+
+  { t: 'c', id: 'T-C3', title: 'Skull on plain film: AP and lateral landmarks', src: 'H&amp;N imaging p.23–27',
+    html: CVS.fig('hn-skullap', 'Skull AP radiograph.', 'hnimg', 25) + CVS.fig('hn-skulllat', 'Skull lateral radiograph.', 'hnimg', 26) + CVS.ans(CVS.fig('hn-sella', 'The sella on the lateral film.', 'hnimg', 27), 'The sella close-up (shows the answers)') },
+  { t: 'q', id: 'T7', src: 'Handout check',
+    q: 'On a lateral skull radiograph, which structure forms the back wall of the sella turcica?',
+    o: ['Dorsum sellae', 'Tuberculum sellae', 'Anterior clinoid process', 'Clivus', 'Greater wing of sphenoid'], a: 0,
+    ex: 'The sella turcica is bounded in front by the tuberculum sellae and behind by the dorsum sellae, whose tips are the posterior clinoid processes; the anterior clinoid processes overhang it from the lesser wings. The clivus slopes down and back below the dorsum. (H&amp;N imaging slides, p.27.)' },
+  { t: 'q', id: 'T8', src: 'Handout check', core: true,
+    q: 'Which air space lies directly below the sella turcica on a lateral skull film?',
+    o: ['Sphenoid sinus', 'Ethmoid sinus', 'Frontal sinus', 'Maxillary sinus', 'Mastoid air cells'], a: 0,
+    ex: 'The sella sits on the body of the sphenoid, and the sphenoid sinus fills that body just under the pituitary fossa (the route of transsphenoidal pituitary surgery). The ethmoid sinus lies further forward, between the orbits. (H&amp;N imaging slides, p.26–27.)' },
+
+  { t: 'c', id: 'T-C4', title: 'Orbit: walls and neighbours on film, CT and MRI', src: 'H&amp;N imaging p.28–37',
+    html: CVS.ans(CVS.fig('hn-orbitxr', 'Orbit, occipitofrontal radiograph.', 'hnimg', 33) + CVS.fig('hn-orbitct', 'Orbit, axial CT: soft tissue window (top) and bone window (bottom).', 'hnimg', 34), 'The radiograph and axial CT (show the answers)') +
+      CVS.fig('hn-orbitcor', 'Orbit, coronal CT soft tissue window: the recti around the optic nerve sheath complex.', 'hnimg', 35) },
+  { t: 'q', id: 'T9', src: 'Handout check', core: true,
+    q: 'The medial wall of the orbit (lamina papyracea) is formed mainly by which bone?',
+    o: ['Ethmoid', 'Lacrimal', 'Maxilla', 'Sphenoid', 'Frontal'], a: 0,
+    ex: 'The paper-thin medial wall is mainly the orbital plate of the ethmoid (with the frontal process of the maxilla, the lacrimal and the sphenoid), so ethmoid sinus infection can spread into the orbit. The roof is mainly frontal bone, the floor maxilla, the lateral wall zygomatic bone and greater wing of sphenoid. (H&amp;N imaging slides, p.31.)' },
+  { t: 'q', id: 'T10', src: 'Handout check',
+    q: 'The optic canal at the orbital apex lies in which part of the sphenoid bone?',
+    o: ['Lesser wing', 'Greater wing', 'Pterygoid process', 'Dorsum sellae', 'Sphenoidal spine'], a: 0,
+    ex: 'The apex of the orbit is the optic canal in the lesser wing of the sphenoid (carrying CN II and the ophthalmic artery). The greater wing forms the back of the lateral wall, and the superior orbital fissure lies between the two wings. (H&amp;N imaging slides, p.32.)' },
+  { t: 'q', id: 'T11', src: 'Handout check',
+    q: 'A blow-out fracture of the orbital floor pushes the orbital contents into which space?',
+    o: ['Maxillary sinus', 'Ethmoid air cells', 'Sphenoid sinus', 'Anterior cranial fossa', 'Nasal cavity'], a: 0,
+    ex: 'The floor of the orbit is the thin orbital plate of the maxilla, which is also the roof of the maxillary sinus. A blow to the eye raises orbital pressure and the floor gives way downwards into the sinus. (H&amp;N imaging slides, p.29 and p.31.)' },
+
+  { t: 'c', id: 'T-C5', title: 'Temporal bone and ear on CT', src: 'H&amp;N imaging p.38–40',
+    html: CVS.fig('hn-temporal', 'Axial CT of the temporal bone.', 'hnimg', 40) },
+  { t: 'q', id: 'T12', src: 'Handout check',
+    q: 'Which part of the temporal bone contains the middle ear, the inner ear and the internal auditory canal?',
+    o: ['Petrous part', 'Squamous part', 'Tympanic part', 'Mastoid process', 'Styloid process'], a: 0,
+    ex: 'The petrous part (Latin petrosus, stone-like) is the dense pyramid of the temporal bone that houses the middle ear, the inner ear and the internal auditory canal. CT with a bone window is the study for it. (H&amp;N imaging slides, p.39.)' },
+  { t: 'q', id: 'T13', src: 'Handout check',
+    q: 'Which part of the middle ear lies above the level of the tympanic membrane?',
+    o: ['Epitympanum', 'Mesotympanum', 'Hypotympanum', 'Mastoid antrum', 'Vestibule'], a: 0,
+    ex: 'The middle ear is divided by the level of the drum: the epitympanum (attic) above it, holding the head of the malleus and the body of the incus; the mesotympanum at its level; and the hypotympanum below. (H&amp;N imaging slides, p.39–40.)' },
+
+  { t: 'c', id: 'T-C6', title: 'Nasal cavity and paranasal sinuses: films, CT and the ostiomeatal unit', src: 'H&amp;N imaging p.41–47',
+    html: CVS.ans(CVS.fig('hn-sinusxr', 'Sinuses on Caldwell’s (left) and Water’s (right) views.', 'hnimg', 44) + CVS.fig('hn-omu', 'Coronal CT, bone window.', 'hnimg', 45), 'The films and coronal CT (show the answers)') +
+      CVS.fig('hn-sinusax', 'Axial CT, bone window, from the top of the face down.', 'hnimg', 46) },
+  { t: 'q', id: 'T14', src: 'Handout check', core: true,
+    q: 'The ostiomeatal unit drains which sinuses?',
+    o: ['Frontal, anterior ethmoidal and maxillary', 'Posterior ethmoidal and sphenoid', 'Frontal and sphenoid', 'Maxillary only', 'All paranasal sinuses'], a: 0,
+    ex: 'The ostiomeatal unit in the middle meatus (around the hiatus semilunaris, under the ethmoidal bulla) is the shared drain of the frontal, anterior ethmoidal and maxillary sinuses, so one blockage there can fill all three. Posterior ethmoidal and sphenoid sinuses drain further back. (H&amp;N imaging slides, p.45.)' },
+  { t: 'q', id: 'T15', src: 'Handout check',
+    q: 'Which imaging is the best assessment of the nasal cavity and paranasal sinuses?',
+    o: ['CT', 'MRI', 'Water’s view', 'Caldwell’s view', 'Ultrasound'], a: 0,
+    ex: 'CT (bone window, axial and coronal) is the best assessment of the nasal cavity and sinuses: it shows the thin bony walls, the drainage pathways and air–fluid levels. Water’s and Caldwell’s views are only for screening. (H&amp;N imaging slides, p.13 and p.45–47.)' },
+
+  { t: 'c', id: 'T-C7', title: 'Pharynx: three parts and their landmarks', src: 'H&amp;N imaging p.48–53, 55',
+    html: CVS.fig('hn-pharynx', 'Nasopharynx (purple), oropharynx (orange) and hypopharynx (red) on sagittal CT.', 'hnimg', 49) +
+      CVS.ans(CVS.fig('hn-nasoph', 'Nasopharynx, axial CT soft tissue window.', 'hnimg', 51), 'The nasopharynx on axial CT (shows the answers)') +
+      CVS.fig('hn-neckxr', 'Soft tissue of the neck, lateral radiograph.', 'hnimg', 55) },
+  { t: 'q', id: 'T16', src: 'Handout check', core: true,
+    q: 'Rosenmüller fossa is found in which part of the pharynx?',
+    o: ['Nasopharynx', 'Oropharynx', 'Hypopharynx', 'Larynx', 'Oral cavity'], a: 0,
+    ex: 'Rosenmüller fossa (the lateral pharyngeal recess) is the nasopharyngeal pocket behind the torus tubarius, the cartilage bump over the Eustachian tube opening. It is the commonest site of nasopharyngeal carcinoma. (H&amp;N imaging slides, p.50–51.)' },
+  { t: 'q', id: 'T17', src: 'Handout check',
+    q: 'At which level does the pharynx become the cervical oesophagus?',
+    o: ['Lower border of the cricoid cartilage', 'Hyoid bone', 'Tip of the epiglottis', 'Vocal folds', 'Upper border of the thyroid cartilage'], a: 0,
+    ex: 'The pharynx runs from the skull base to the lower border of the cricoid cartilage (about C6), where it continues as the cervical oesophagus. The hyoid marks the lower end of the oropharynx. (H&amp;N imaging slides, p.49 and p.53.)' },
+  { t: 'q', id: 'T18', src: 'Handout check',
+    q: 'The pyriform sinus is a recess of which region?',
+    o: ['Hypopharynx (laryngopharynx)', 'Nasopharynx', 'Oropharynx', 'Supraglottic larynx', 'Subglottis'], a: 0,
+    ex: 'The pyriform sinuses are the anterolateral recesses of the hypopharynx, one on each side of the larynx; on coronal CT they lie lateral to the aryepiglottic folds. Fish bones and hidden hypopharyngeal cancers sit here. (H&amp;N imaging slides, p.53 and p.57.)' },
+
+  { t: 'c', id: 'T-C8', title: 'Larynx: three levels on CT', src: 'H&amp;N imaging p.54–57',
+    html: CVS.ans(CVS.fig('hn-larsag', 'Larynx, sagittal CT with contrast.', 'hnimg', 56) + CVS.fig('hn-larcor', 'Larynx, coronal CT with contrast.', 'hnimg', 57), 'The CT slices (show the answers)') },
+  { t: 'q', id: 'T19', src: 'Handout check', core: true,
+    q: 'On coronal CT of the larynx, what is the air slit between the vestibular fold and the vocal fold?',
+    o: ['Laryngeal ventricle', 'Pyriform recess', 'Vallecula', 'Rima glottidis', 'Subglottis'], a: 0,
+    ex: 'Top to bottom on coronal or sagittal CT: vestibular (false) fold, then the laryngeal ventricle as a thin air slit, then the vocal (true) fold. The fold below the ventricle is the true cord. The rima glottidis is the gap between the two vocal folds. (H&amp;N imaging slides, p.56–57.)' },
+  { t: 'q', id: 'T20', src: 'Handout check',
+    q: 'Which level of the larynx extends from just below the vocal cords to the trachea?',
+    o: ['Subglottis', 'Glottis', 'Supraglottis', 'Vestibule', 'Hypopharynx'], a: 0,
+    ex: 'The larynx runs from the epiglottis to the lower border of the cricoid: supraglottis from the epiglottis to just above the vocal cords, glottis = the vocal folds and the opening between them, subglottis from just below the cords to the trachea. (H&amp;N imaging slides, p.54.)' }
 ]});
 
 /* Past-paper questions: V back, I spine imaging, N nervous tissue, C spinal cord.
@@ -2861,6 +2998,7 @@ CVS.add({ id: 'Y', short: 'SGD cases', title: 'SGD Wrap-Up: Lumbar Disc Herniati
      '## Heading'        small group label            '! text'   exam trap / past-paper note
      '| a | b |'         table row (first row = head)  '= text'   centered equation
      '@F1' '@F2'         place that figure here; figures not placed go to a column beside the text
+     '@row 1 2 3'        place figures 1, 2 and 3 side by side in one row
      '@X1'               place that flow widget        {{...}}    cloze blank (keep 3–8 per card, key ideas only)
      '@flow:name'        an interactive chart from src/flows*.js
      '---'               what follows goes full width under the text and figure columns */
@@ -2890,6 +3028,7 @@ CVS.add({ id: 'Y', short: 'SGD cases', title: 'SGD Wrap-Up: Lumbar Disc Herniati
       else if (k === '! ') out.push('<p class="lt-trap">' + inl(t) + '</p>');
       else if (k === '= ') out.push('<div class="eqn">' + inl(t) + '</div>');
       else if (/^@F\d+$/.test(b)) { var i = +b.slice(2) - 1; if (!F[i]) throw new Error('no figure ' + b); used[i] = 1; out.push(F[i]); }
+      else if (/^@row( \d+)+$/.test(b)) out.push('<div class="scanrow">' + b.slice(5).split(' ').map(function (n) { if (!F[n - 1]) throw new Error('no figure ' + n + ' in ' + b); used[n - 1] = 1; return F[n - 1]; }).join('') + '</div>');
       else if (/^@flow:\w+$/.test(b)) out.push('<div class="flowx" data-flow="' + b.slice(6) + '"></div>');
       else if (/^@X\d+$/.test(b)) { var j = +b.slice(2) - 1; if (!X[j]) throw new Error('no flow ' + b); out.push(X[j]); }
       else out.push('<p class="lt-p">' + inl(b) + '</p>');
@@ -3952,6 +4091,88 @@ S_('Y-C5', [
   '> The parasympathetic constrictor path is untouched → light reflex {{preserved}}'
 ]);
 
+/* ---------- T · Head & neck imaging ---------- */
+S_('T-C1', [
+  '> Many overlapping lines in 2D → largely replaced by {{CT}} and MRI',
+  '- Still helps for: skull fracture, {{foreign body}}, screening for sinusitis, bone defects of metabolic and endocrine disease',
+  '- Cheap, everywhere, no preparation, relatively low dose · misses skull-base and complex face fractures',
+  '| View | Beam | Shows best |',
+  '| Caldwell | PA, 15° caudal | {{frontal}} sinus, orbital fractures |',
+  '| Towne | AP, 30° caudal | {{occipital}} bone, mandible |',
+  '| Water’s | PA, chin raised | {{facial}} fractures, paranasal sinuses |',
+  '---',
+  '@row 1 2 3'
+]);
+S_('T-C2', [
+  '## CT',
+  '> Cross-sections see through superimposed structures · contrast shows {{vascularity}} and vessels',
+  '> First choice for the bony orbit and visual pathway, the {{skull base}} and the temporal bone · best for the nose and sinuses',
+  '- Post-processing: windowing (soft tissue / bone), multiplanar reconstruction (MPR), volume rendering (VRT, 3D)',
+  '- Fast, widely available · but cost, high {{radiation}}, contrast for soft tissue',
+  '## MRI',
+  '> Magnetic field + gradients + {{radiofrequency}} waves → no X-rays',
+  '> Best soft-tissue contrast → first choice for the {{optic pathway}} and soft tissue of face and neck',
+  '- Flow-sensitive → major vessels without contrast · slow, expensive',
+  '! Contraindicated: cardiac {{pacemaker}}, ear implant, claustrophobia'
+]);
+S_('T-C3', [
+  '- Calvarium: frontal, parietal, temporal, occipital, ethmoid, sphenoid · face: maxilla, mandible, zygomatic, palatine, lacrimal, vomer, nasal, inferior turbinate',
+  '## AP film',
+  '> Midline: crista galli above the nasal {{septum}} · orbits each side · maxillary sinuses below them',
+  '> Lesser wing of sphenoid = line across the upper orbit · {{greater}} wing = oblique line across its lateral part',
+  '## Lateral film',
+  '> Frontal, ethmoid, sphenoid and maxillary sinuses in front · mastoid air cells behind the {{condyle}} of the mandible',
+  '> Sella turcica: tuberculum sellae in front, {{dorsum}} sellae behind, clinoid processes above',
+  '> {{Clivus}} slopes down and back behind the sella · sphenoid sinus lies {{under}} the sella'
+]);
+S_('T-C4', [
+  '- Cone: base at the eyelids, apex posteromedial · the two orbital axes diverge about {{45}}°',
+  '| Wall | Mainly | Neighbour |',
+  '| Roof | frontal bone (+ a little sphenoid) | anterior cranial fossa |',
+  '| Medial | ethmoid = lamina {{papyracea}} | ethmoid air cells, nasal cavity |',
+  '| Floor | {{maxilla}} (+ zygomatic, palatine) | {{maxillary}} sinus |',
+  '| Lateral | zygomatic + {{greater wing}} of sphenoid | temporal fossa |',
+  '> Apex = optic canal in the {{lesser wing}} of sphenoid',
+  '> Axial and coronal CT: four recti around the optic nerve sheath complex · levator and superior rectus lie together on top',
+  '! Thin medial wall → ethmoid infection spreads into the orbit · blow-out fracture drops through the floor'
+]);
+S_('T-C5', [
+  '> Petrous part (Latin {{petrosus}} = stone-like) = pyramid of the temporal bone → holds the middle ear, inner ear and internal auditory canal',
+  '- Middle ear: epitympanum (attic, above the drum) · {{mesotympanum}} (level of the drum) · hypotympanum (below)',
+  '- Inner ear, outside in: bony labyrinth → perilymphatic space → {{membranous}} labyrinth',
+  '> Dense bone around tiny air spaces → CT read in a {{bone window}}',
+  '> Axial CT, lateral → {{medial}}: external auditory canal → middle ear (malleus head) → cochlea in front, semicircular canals behind → internal auditory canal',
+  '- Middle ear opens back into the mastoid antrum → mastoid air cells'
+]);
+S_('T-C6', [
+  '- Nasal cavity: palate → skull base, split by the septum; nares in front, {{choanae}} behind → nasopharynx',
+  '> Caldwell → frontal + ethmoid sinuses · Water’s → {{maxillary}} sinuses',
+  '> Best test for the nasal cavity and sinuses = {{CT}} (bone window)',
+  '> Coronal CT: ethmoidal bulla above, middle concha medial → {{hiatus semilunaris}} → ostiomeatal unit',
+  '! Ostiomeatal unit drains the frontal, {{anterior}} ethmoidal and {{maxillary}} sinuses → one blockage, three sinuses',
+  '- Sphenoid sinus: under the sella, seen on the lateral film and axial or sagittal CT'
+]);
+S_('T-C7', [
+  '> Fibromuscular tube: skull base → lower border of the {{cricoid}} cartilage → cervical oesophagus',
+  '| Part | From → to | Landmarks |',
+  '| Nasopharynx | skull base → {{soft palate}} | Eustachian tube opening, torus tubarius, Rosenmüller fossa |',
+  '| Oropharynx | palate → valleculae and base of tongue (at the {{hyoid}}) | vallecula |',
+  '| Hypopharynx | pharyngoepiglottic fold → cervical oesophagus | pyriform sinuses |',
+  '> Torus tubarius = cartilage bump over the tube opening → Rosenmüller fossa sits {{behind}} it',
+  '- Pyriform sinus = {{anterolateral}} recess of the hypopharynx, beside the larynx',
+  '! Rosenmüller fossa = commonest site of {{nasopharyngeal}} carcinoma'
+]);
+S_('T-C8', [
+  '> Larynx: epiglottis → lower border of the {{cricoid}} cartilage → continues as the trachea',
+  '| Level | Extent | Holds |',
+  '| Supraglottis | epiglottis → just above the vocal cords | epiglottis, {{vestibular}} (false) folds |',
+  '| Glottis | the vocal folds and the gap between them | true vocal cords |',
+  '| Subglottis | just under the vocal cords → trachea | narrowest airway in young children |',
+  '> CT, top → down: false cord → laryngeal {{ventricle}} (air slit) → true cord',
+  '! The fold {{below}} that slit is the true vocal cord',
+  '- Arytenoids sit at the back; the vocal folds run from them forward to the {{thyroid}} cartilage'
+]);
+
 /* Thai layers shared by both decks and print.js: THAI_SEC (big picture + exam traps per section),
    THAI_CONCEPT (key points per concept card), THAI_Q (answer bullets per question). */
 window.THAI_Q = window.THAI_Q || {};
@@ -4385,6 +4606,29 @@ Object.assign(window.THAI_CONCEPT, {
   "Y-C3": ["การตรวจพิเศษแต่ละแบบมีจุดแข็งต่างกัน: บางอย่างไวแต่ไม่จำเพาะ", "ภาพถ่ายต้องเข้ากับอาการและการตรวจ จึงจะผ่าตัดได้ผล"],
   "Y-C4": ["อาการตาสามอย่างชี้ไปที่ระบบประสาทเดียว", "ประวัติบาดเจ็บที่คอบอกตำแหน่งของรอยโรคและหลอดเลือดที่เกี่ยวข้อง"],
   "Y-C5": ["Light reflex ใช้เส้นทางคนละระบบกับที่เสียใน Horner", "รูม่านตาเล็กเพราะขาดแรงดึงฝั่งหนึ่ง ไม่ใช่เพราะฝั่งที่หดเสีย"]
+});
+
+/* ---------- T · Head & neck imaging ---------- */
+window.THAI_SEC.T = {
+  big: "อ่านภาพศีรษะและคอทีละ modality: <b>X-ray</b> ใช้คัดกรอง (Caldwell · Towne · Water's), <b>CT</b> ดูกระดูก ฐานกะโหลก temporal bone และไซนัส, <b>MRI</b> ดู soft tissue และ optic pathway · แล้วไล่กายวิภาคจากกะโหลก → orbit → หู → ไซนัส → pharynx → larynx",
+  traps: [
+    "Caldwell → <b>frontal + ethmoid</b> sinus, orbit · Water's → <b>maxillary</b> sinus, กระดูกหน้า · Towne → <b>occipital</b> bone, mandible",
+    "CT = first choice ของ <b>bony orbit, skull base, temporal bone</b> และดีที่สุดสำหรับไซนัส · MRI = <b>optic pathway</b> และ soft tissue",
+    "Medial wall ของ orbit = <b>lamina papyracea (ethmoid)</b> บางมาก · floor = maxilla เหนือ maxillary sinus (blow-out)",
+    "Ostiomeatal unit ระบาย <b>frontal, anterior ethmoid, maxillary</b> · ไม่รวม posterior ethmoid และ sphenoid",
+    "Rosenmüller fossa อยู่<b>หลัง torus tubarius</b> ใน nasopharynx · pyriform sinus อยู่ใน <b>hypopharynx</b>",
+    "Larynx บนลงล่าง: vestibular (false) fold → <b>ventricle</b> → vocal (true) fold"
+  ]
+};
+Object.assign(window.THAI_CONCEPT, {
+  "T-C1": ["X-ray เห็นทุกอย่างซ้อนกันเป็นภาพ 2 มิติ → ปัจจุบันเหลือใช้แค่งานคัดกรองบางอย่าง", "เอียงลำแสงหรือเงยคางต่างกัน → แต่ละท่าเปิดให้เห็นกระดูกคนละส่วน"],
+  "T-C2": ["CT เด่นเรื่องกระดูกและความเร็ว · MRI เด่นเรื่องเนื้อเยื่ออ่อนและไม่มีรังสี", "ภาพ CT ชุดเดียวปรับ window ตัดระนาบใหม่ หรือทำเป็น 3 มิติได้"],
+  "T-C3": ["ภาพหน้าตรงดูแนวกลางและเบ้าตา · ภาพด้านข้างดูไซนัสเรียงหน้า-หลังและแอ่งต่อมใต้สมอง", "แอ่ง sella มีผนังหน้า ผนังหลัง ปุ่มกระดูกยื่นด้านบน และโพรงอากาศอยู่ข้างใต้"],
+  "T-C4": ["เบ้าตาเป็นกรวย ผนังแต่ละด้านติดกับโพรงคนละแห่ง", "ผนังที่บางคือจุดที่กระดูกแตกง่ายและการติดเชื้อลามเข้าเบ้าตาได้"],
+  "T-C5": ["กระดูกส่วนที่แข็งที่สุดของ temporal bone เก็บหูชั้นกลาง หูชั้นใน และช่องเส้นประสาทไว้ทั้งหมด", "อ่าน CT จากนอกเข้าใน: ช่องหู → หูชั้นกลาง → หูชั้นใน → ช่องเส้นประสาท"],
+  "T-C6": ["แต่ละท่า X-ray เห็นไซนัสชัดไม่เท่ากัน แต่ตรวจละเอียดต้องใช้ภาพตัดขวาง", "ไซนัสหลายอันระบายลงช่องทางเดียวกัน → อุดจุดเดียวอักเสบหลายไซนัส"],
+  "T-C7": ["Pharynx แบ่ง 3 ส่วนตามระดับ: หลังจมูก หลังปาก และหลังกล่องเสียง", "แต่ละส่วนมีจุดสังเกตเฉพาะที่ข้อสอบชอบถามและเป็นที่ซ่อนของโรค"],
+  "T-C8": ["กล่องเสียงแบ่ง 3 ระดับ โดยใช้สายเสียงแท้เป็นหลัก", "บน CT มีช่องอากาศบาง ๆ คั่นระหว่างสายเสียงเทียมกับสายเสียงแท้"]
 });
 
 /* Thai answer bullets for every past-paper question (1–3 bullets each), keyed by question ID.
@@ -5015,6 +5259,29 @@ Object.assign(window.THAI_CONCEPT, {
     Y5: ['Pupillary light reflex ใช้ CN II (ขาเข้า) → CN III parasympathetic (ขาออก)', 'Horner เสียเฉพาะ sympathetic (dilator) → <b>direct light reflex ยังปกติ (ไม่เสีย)</b>'],
     Y6: ['ฉายไฟตาขวา → ดูตาขวาหด (direct reflex): ขาเข้า = right CN II · ขาออก (efferent) = <b>right oculomotor nerve (CN III)</b>']
   });
+  /* ---------- T · Head & neck imaging (handout checks) ---------- */
+  add({
+    T1: ["<b>Water's view</b> PA เงยคาง → petrous ridge ลงไปใต้ maxillary sinus → เห็นไซนัสและกระดูกหน้าชัด", "Caldwell = frontal/ethmoid + orbit · Towne = occipital + mandible"],
+    T2: ['AP เอียงลำแสง 30° ไปทางเท้า = <b>Towne\'s view</b> → ดู <b>occipital bone และ mandible</b>', "Caldwell (PA 15°) = frontal sinus/orbit · Water's (เงยคาง) = หน้าและ maxillary sinus"],
+    T3: ['X-ray กะโหลกยังใช้กับ <b>กระดูกแตก, สิ่งแปลกปลอม, คัดกรองไซนัส, กระดูกบางจากโรค metabolic</b>', 'เนื้องอก soft tissue ที่คอต้องใช้ <b>CT หรือ MRI</b>'],
+    T4: ['<b>CT</b> = first choice ของ bony orbit, visual pathway, skull base, temporal bone', 'MRI เหมาะกับ soft tissue และ optic pathway มากกว่า'],
+    T5: ['MRI: <b>soft tissue ดีสุด + ไม่มีรังสี</b> + เห็นหลอดเลือดโดยไม่ฉีดสี', 'ข้อเสีย นาน แพง · ห้ามใน pacemaker, ear implant, กลัวที่แคบ · กระดูกดูด้วย CT ดีกว่า'],
+    T6: ['<b>VRT</b> (volume rendering) = ภาพ 3 มิติ เช่น กระดูกหน้าแตกซับซ้อน', 'MPR = ตัดระนาบ coronal/sagittal · window = เลือกช่วง HU ที่แสดง'],
+    T7: ['Sella turcica: หน้า = tuberculum sellae · <b>หลัง = dorsum sellae</b> (ปลายเป็น posterior clinoid)', 'Clivus ลาดลงต่อจาก dorsum · anterior clinoid มาจาก lesser wing'],
+    T8: ['Sella อยู่บน body ของ sphenoid → ใต้ sella คือ <b>sphenoid sinus</b>', 'เป็นทางผ่าตัด pituitary แบบ transsphenoidal'],
+    T9: ['Medial wall = <b>lamina papyracea ของ ethmoid</b> (บางเหมือนกระดาษ)', 'Ethmoid sinusitis ลามเข้า orbit ได้ → orbital cellulitis'],
+    T10: ['Optic canal อยู่ใน <b>lesser wing</b> ของ sphenoid (CN II + ophthalmic a.)', 'Superior orbital fissure อยู่ระหว่าง lesser กับ greater wing'],
+    T11: ['Floor = maxilla = หลังคาของ <b>maxillary sinus</b>', 'แรงกระแทกลูกตา → floor แตกลง → เนื้อเยื่อ orbit ห้อยลงในไซนัส'],
+    T12: ['<b>Petrous part</b> (petrosus = หิน) มีหูชั้นกลาง หูชั้นใน และ IAC', 'ดูด้วย CT bone window'],
+    T13: ['<b>Epitympanum (attic)</b> อยู่เหนือระดับแก้วหู มี head of malleus + body of incus', 'Mesotympanum ระดับแก้วหู · hypotympanum ใต้แก้วหู'],
+    T14: ['Ostiomeatal unit ระบาย <b>frontal + anterior ethmoid + maxillary</b>', 'Posterior ethmoid และ sphenoid ระบายทางด้านหลัง ไม่ผ่าน OMU'],
+    T15: ['<b>CT</b> (bone window, axial + coronal) ดีที่สุดสำหรับจมูกและไซนัส', "Water's และ Caldwell ใช้แค่คัดกรอง"],
+    T16: ['Rosenmüller fossa = ซอกด้านข้างของ <b>nasopharynx</b> หลัง torus tubarius', 'ที่เกิด nasopharyngeal carcinoma บ่อยที่สุด'],
+    T17: ['Pharynx จบที่<b>ขอบล่างของ cricoid</b> (≈ C6) → ต่อเป็น cervical esophagus', 'Hyoid = ขอบล่างของ oropharynx'],
+    T18: ['Pyriform sinus = ซอกด้านหน้า-ข้างของ <b>hypopharynx</b> สองข้างของ larynx', 'ก้างปลาติดบ่อย และเป็นที่ซ่อนมะเร็ง hypopharynx'],
+    T19: ['บนลงล่าง: vestibular (false) fold → <b>laryngeal ventricle</b> → vocal (true) fold', 'Rima glottidis = ช่องระหว่าง vocal fold สองข้าง'],
+    T20: ['<b>Subglottis</b> = ใต้ vocal cord ลงไปถึง trachea', 'Supraglottis = epiglottis ถึงเหนือ vocal cord · glottis = vocal fold และช่องระหว่างกัน']
+  });
 })(window.THAI_Q = window.THAI_Q || {});
 
 /* Thai explanation of every concept card: 4 short lines, bold topic then the cause → effect chain.
@@ -5167,6 +5434,17 @@ Object.assign(window.THAI_EXPLAIN, {
   "Y-C4": ["<b>เคส</b> 18 ปี มอเตอร์ไซค์ คอขวาบวมช้ำ GCS 15", "<b>Triad ขวา</b> ptosis 1–2 mm + miosis + เหงื่อหน้าผากน้อย → Horner", "<b>Ptosis partial</b> levator (III) ดี เสียแค่ superior tarsal", "<b>ตำแหน่ง</b> 3rd order บน right ICA → dissection"],
   "Y-C5": ["<b>Pathway</b> retina → II → midbrain → III → ciliary ganglion → sphincter", "<b>Direct / consensual</b> หดข้างที่ส่อง / หดข้างตรงข้าม", "<b>Horner</b> ขาด sympathetic ของ dilator → รูม่านตาเล็ก", "<b>Light reflex</b> ใช้ parasympathetic ที่ยังดี → preserved"]
 });
+Object.assign(window.THAI_EXPLAIN, {
+  /* T · Head & neck imaging */
+  "T-C1": ["<b>X-ray กะโหลก</b> เส้นซ้อนกันมากใน 2 มิติ → ถูกแทนด้วย CT และ MRI", "<b>ยังใช้</b> กะโหลกแตก · สิ่งแปลกปลอม · คัดกรองไซนัสอักเสบ · กระดูกบางจากโรค metabolic/endocrine", "<b>Caldwell</b> PA เอียง 15° → frontal sinus + orbit · <b>Towne</b> AP เอียง 30° → occipital bone + mandible", "<b>Water's</b> PA เงยคาง → petrous ridge ลงไปอยู่ใต้ maxillary sinus → เห็นไซนัสและกระดูกหน้าชัด"],
+  "T-C2": ["<b>CT</b> ภาพตัดขวาง ไม่ซ้อนกัน · ฉีด contrast ดูหลอดเลือดและ vascularity", "<b>CT ใช้เป็นหลัก</b> bony orbit, skull base, temporal bone · ดีที่สุดสำหรับจมูกและไซนัส · ข้อเสีย รังสีสูง ราคาแพง", "<b>Post-processing</b> window (soft tissue / bone) · MPR ตัดระนาบ coronal / sagittal · VRT ภาพ 3 มิติ", "<b>MRI</b> magnetic field + gradient + RF · soft tissue ดีสุด ไม่มีรังสี เห็นหลอดเลือดโดยไม่ต้องฉีดสี · ใช้ดู optic pathway · ห้ามใน pacemaker, ear implant, กลัวที่แคบ"],
+  "T-C3": ["<b>AP</b> crista galli อยู่เหนือ nasal septum ตรงกลาง · orbit สองข้าง · maxillary sinus ใต้ orbit", "<b>ปีก sphenoid</b> lesser wing เป็นเส้นพาดส่วนบนของ orbit · greater wing เป็นเส้นเฉียงด้านข้าง", "<b>Lateral</b> ไซนัส frontal, ethmoid, sphenoid, maxillary อยู่ด้านหน้า · mastoid air cells อยู่หลัง condyle ของ mandible", "<b>Sella turcica</b> หน้า = tuberculum sellae · หลัง = dorsum sellae · clinoid process อยู่บน · ใต้ = sphenoid sinus · clivus ลาดลงด้านหลัง"],
+  "T-C4": ["<b>รูปร่าง</b> กรวย ฐานที่เปลือกตา ยอดชี้ไปด้านหลังและใน · แกน orbit สองข้างกางออกราว 45°", "<b>Roof</b> frontal (+ lesser wing) ติด anterior cranial fossa · <b>floor</b> maxilla ติด maxillary sinus → blow-out fracture", "<b>Medial</b> lamina papyracea (ethmoid) บางมาก ติด ethmoid sinus · <b>lateral</b> zygomatic + greater wing of sphenoid", "<b>Apex</b> optic canal ใน lesser wing · <b>CT</b> recti 4 มัดล้อม optic nerve sheath complex · levator + superior rectus อยู่ด้วยกันด้านบน"],
+  "T-C5": ["<b>Petrous</b> = แข็งเหมือนหิน · รูปพีระมิดใน temporal bone → มีหูชั้นกลาง หูชั้นใน และ internal auditory canal", "<b>หูชั้นกลาง</b> epitympanum (attic) เหนือแก้วหู · mesotympanum ระดับแก้วหู · hypotympanum ใต้แก้วหู", "<b>หูชั้นใน</b> จากนอกเข้าใน: bony labyrinth → perilymphatic space → membranous labyrinth", "<b>CT bone window</b> axial จากข้างเข้าใน: EAC → หูชั้นกลาง (malleus) → cochlea หน้า / semicircular canal หลัง → IAC · ด้านหลังคือ mastoid antrum → air cells"],
+  "T-C6": ["<b>Nasal cavity</b> จาก palate ถึง skull base · septum แบ่งซ้ายขวา · หน้า nares · หลัง choanae → nasopharynx", "<b>X-ray</b> Caldwell เห็น frontal + ethmoid · Water's เห็น maxillary", "<b>CT bone window</b> = ดีที่สุดสำหรับไซนัส · coronal เห็น ethmoidal bulla, middle concha, hiatus semilunaris", "<b>Ostiomeatal unit</b> ระบาย frontal + anterior ethmoid + maxillary → อุดจุดเดียวอักเสบ 3 ไซนัส · sphenoid อยู่ใต้ sella"],
+  "T-C7": ["<b>Pharynx</b> จาก skull base ถึงขอบล่าง cricoid (≈ C6) → ต่อเป็น cervical esophagus", "<b>Nasopharynx</b> skull base → soft palate · Eustachian tube opening, torus tubarius, Rosenmüller fossa อยู่หลัง torus (ที่เกิด NPC บ่อยสุด)", "<b>Oropharynx</b> soft palate → vallecula และโคนลิ้น ระดับ hyoid", "<b>Hypopharynx</b> pharyngoepiglottic fold → esophagus · pyriform sinus = ซอกด้านหน้า-ข้างของ hypopharynx ข้าง larynx"],
+  "T-C8": ["<b>Larynx</b> จาก epiglottis ถึงขอบล่าง cricoid → ต่อเป็น trachea", "<b>Supraglottis</b> epiglottis → เหนือ vocal cord (มี vestibular / false fold) · <b>glottis</b> = vocal fold + ช่องระหว่างกัน", "<b>Subglottis</b> ใต้ vocal cord → trachea · ในเด็กเล็กเป็นส่วนที่แคบที่สุด", "<b>CT</b> บนลงล่าง: false fold → ventricle (ช่องอากาศบาง ๆ) → true vocal fold · vocal fold ยึดจาก arytenoid ด้านหลังไป thyroid cartilage ด้านหน้า"]
+});
 
 /* Tutor notes in Thai: knowledge beyond the slide that helps explain each concept card (tutor deck only).
    b = brief bullets; d = optional plain-text diagram (English, ASCII arrows). */
@@ -5296,6 +5574,16 @@ Object.assign(window.TUTOR_NOTES, {
   "Y-C4": { b: ["Blunt cerebrovascular injury คัดกรองด้วย CTA ในผู้ป่วยบาดเจ็บคอที่มีอาการทางระบบประสาท", "Carotid dissection เสี่ยง stroke → ให้ antithrombotic", "Transient LOC ในเคสนี้ต้องประเมิน head injury ร่วมด้วย"] },
   "Y-C5": { b: ["Anisocoria ชัดขึ้นในที่มืด = รูม่านตาเล็กผิดปกติ (Horner) · ชัดขึ้นในที่สว่าง = รูม่านตาโตผิดปกติ (CN III)", "Dilation lag: ตา Horner ขยายช้ากว่าเมื่อปิดไฟ", "RAPD (Marcus Gunn) = afferent (CN II) เสีย ไม่ใช่ efferent"] }
 });
+Object.assign(window.TUTOR_NOTES, {
+  "T-C1": { b: ["Water's view = occipitomental view · Caldwell = occipitofrontal (PA เอียง 15°)", "Blow-out fracture บน Water's: tear-drop sign (เนื้อเยื่อ orbit ห้อยลงใน maxillary sinus) ± air-fluid level", "Towne's view เห็น condyle ของ mandible สองข้างเทียบกัน → ใช้หา condylar fracture"] },
+  "T-C2": { b: ["CT ศีรษะ 1 ครั้งราว 2 mSv ≈ X-ray ปอดประมาณ 100 ครั้ง → ระวังในเด็กและเลนส์ตา", "Window level = ค่ากลางที่แสดง · window width = ช่วงกว้าง: bone window กว้างเป็นพัน HU · soft tissue window แคบราว 350–400 HU", "MRI งานหัวคอใช้ fat suppression + gadolinium ดูการลามของมะเร็งไปตามเส้นประสาทและฐานกะโหลก"] },
+  "T-C3": { b: ["Sella โต ผนังบาง หรือพื้นสองชั้น (double floor) → นึกถึง pituitary macroadenoma", "Air-fluid level ใน sphenoid sinus หลังอุบัติเหตุ → สงสัย skull base fracture", "Dorsum sellae กร่อนเป็นสัญญาณของ ICP สูงเรื้อรังบน X-ray กะโหลก"] },
+  "T-C4": { b: ["Orbital cellulitis ในเด็กมักลามจาก ethmoid sinusitis ผ่าน lamina papyracea", "Blow-out fracture ของ floor: inferior rectus ติดในรอยแตก → มองขึ้นไม่ได้ + ชาแก้มจาก infraorbital nerve", "Thyroid eye disease: กล้าม recti โตเฉพาะ belly ไม่ลาม tendon (เห็นชัดบน coronal CT)"] },
+  "T-C5": { b: ["Cholesteatoma มักเริ่มที่ epitympanum (attic) → กร่อน scutum และ ossicles บน CT", "Temporal bone fracture: longitudinal พบบ่อย เสียการได้ยินแบบ conductive · transverse ทำ facial nerve palsy และ SNHL บ่อยกว่า", "MRI (T2 ความละเอียดสูง + gadolinium) ดู CN VII/VIII ใน IAC และ vestibular schwannoma"] },
+  "T-C6": { b: ["Maxillary และ ethmoid มีตั้งแต่เกิด · frontal sinus เห็นบนภาพราว 6–8 ปี → เด็กเล็กไม่เป็น frontal sinusitis", "Air-fluid level ใน maxillary sinus บน Water's ท่านั่ง (ไม่มีอุบัติเหตุ) → acute sinusitis", "FESS (endoscopic sinus surgery) มุ่งเปิด ostiomeatal unit ที่อุดตัน"] },
+  "T-C7": { b: ["ผู้ใหญ่หูอื้อข้างเดียวจาก serous otitis media (Eustachian tube อุด) → ต้องส่องดู Rosenmüller fossa หา NPC", "Lateral neck film ในเด็กไข้สูงน้ำลายไหล: thumb sign = epiglottitis · prevertebral soft tissue หนา = retropharyngeal abscess", "Vallecula และ pyriform sinus เป็นที่ก้างปลาติดบ่อย"] },
+  "T-C8": { b: ["Croup: subglottis แคบเป็น steeple sign บน AP neck film", "Glottic cancer พบบ่อยสุด เสียงแหบเร็ว และมีน้ำเหลืองน้อย → พยากรณ์โรคดี", "CT/MRI ดูการลามเข้า pre-epiglottic และ paraglottic space ซึ่งส่องกล้องมองไม่เห็น"] }
+});
 
 /* English recording script for the tutor deck: the video plan (start card), per-section opening line and
    "Understand it: the 80%" summary, and a SAY line for every concept card and core question. Keys match deck IDs. */
@@ -5306,7 +5594,7 @@ window.TUTOR_SCRIPT = {
     ["Video 3", ["S", "W"], "Physics of sound, hearing, audiograms and the vestibular system; light and lasers in medicine.", "30&#8211;40 min"],
     ["Video 4", ["V", "I", "C", "K", "Z"], "Back and vertebral column, spine imaging, spinal cord and peripheral nerve, skull and foramina, scalp, meninges and intracranial bleeds.", "50&#8211;60 min"],
     ["Video 5", ["F", "D", "O", "J"], "Superficial face and neck, deep face and V3, oral cavity and pharynx, deep neck.", "40&#8211;50 min"],
-    ["Video 6", ["E", "H", "X", "Y"], "Eye and orbit, ear, ANS of head and neck with CN III, VII, IX, and the two SGD cases.", "45&#8211;55 min"]
+    ["Video 6", ["E", "H", "X", "Y", "T"], "Eye and orbit, ear, ANS of head and neck with CN III, VII, IX, the two SGD cases, and head and neck imaging.", "55&#8211;65 min"]
   ],
   sec: {}
 };
@@ -5589,6 +5877,24 @@ sec_('Y', 'Video 6', '10&#8211;12 min', 'Two cases tie the block together: find 
   'Y-C3': 'Know which test is sensitive and which is specific, then when to operate.',
   'Y-C4': 'The eye gives the system, the neck injury gives the neuron and the vessel.',
   'Y-C5': 'The light reflex runs on parasympathetics, so Horner leaves it intact.'
+});
+sec_('T', 'Video 6', '10&#8211;12 min', 'Ask two questions of every picture, which modality and which plane, then walk the anatomy from the skull down to the larynx.', [
+  '<b>Modalities</b>: plain film for fractures, foreign bodies and sinus screening; CT for bone, skull base, temporal bone and sinuses; MRI for soft tissue and the optic pathway.',
+  '<b>Skull views</b>: Caldwell (PA 15°) frontal sinus and orbit; Towne (AP 30°) occiput and mandible; Water’s (chin up) face and maxillary sinuses.',
+  '<b>Skull film</b>: sella with the tuberculum in front, the dorsum behind, the sphenoid sinus underneath and the clivus sloping down.',
+  '<b>Orbit</b>: roof frontal, medial ethmoid (lamina papyracea), floor maxilla, lateral zygomatic and greater wing; optic canal in the lesser wing.',
+  '<b>Temporal bone</b>: the petrous pyramid holds the middle ear, inner ear and internal auditory canal; epi-, meso- and hypotympanum; read it on bone-window CT.',
+  '<b>Sinuses</b>: CT is best; the ostiomeatal unit drains the frontal, anterior ethmoidal and maxillary sinuses.',
+  '<b>Pharynx and larynx</b>: Rosenmüller fossa behind the torus in the nasopharynx; pyriform sinus in the hypopharynx; false fold, ventricle, true fold.'
+], {
+  'T-C1': 'Each special view tilts the beam or the chin to throw dense bone out of the way of one region.',
+  'T-C2': 'CT for bone and speed, MRI for soft tissue and no radiation; one CT scan can be windowed, re-sliced or rendered in 3D.',
+  'T-C3': 'On the side view, find the sella first: front wall, back wall, sinus underneath, clivus behind.',
+  'T-C4': 'Name each wall with its bone and its neighbour; the thin ones are where infection and fractures get through.',
+  'T-C5': 'Read the temporal bone from outside in: canal, middle ear, inner ear, nerve canal.',
+  'T-C6': 'Plain films only screen; CT shows the drain where three sinuses meet.',
+  'T-C7': 'Three floors of the pharynx, each with one landmark to remember.',
+  'T-C8': 'False fold, air slit, true fold: the true cord is the one below the slit.'
 });
 sec_('S', 'Video 3', '15&#8211;20 min', 'Physics first, then the ear as an amplifier, then reading the audiogram, then balance.', [
   '<b>Frequency</b>: f = 1/period; 20–20,000 Hz, best 1000–4000.',
@@ -5902,9 +6208,19 @@ sayQ('Y', {
   Y5: 'Horner cuts the sympathetic dilator, leaving CN II and parasympathetic CN III untouched—so the direct light reflex stays completely intact.',
   Y6: 'Light in the right eye: right optic nerve carries the signal in, and the right oculomotor nerve drives the direct constriction.'
 });
+sayQ('T', {
+  T1: 'Maxillary sinuses and the face: chin up, so that is Water’s view.',
+  T4: 'Bone around the orbit, the skull base and the ear means CT.',
+  T5: 'MRI wins on soft tissue and radiation, and loses on time, cost and pacemakers.',
+  T8: 'Right under the pituitary fossa sits the sphenoid sinus.',
+  T9: 'Paper-thin medial wall: the lamina papyracea of the ethmoid.',
+  T14: 'Frontal, anterior ethmoidal and maxillary share one drain; posterior ethmoid and sphenoid do not.',
+  T16: 'Rosenmüller fossa hides behind the torus tubarius, high in the nasopharynx.',
+  T19: 'The air slit between the two folds is the ventricle; the true cord is below it.'
+});
 
-/* Generated by tools/pdf-pages.js from ns1-anatomy-physiology-physics-ac-based-learning.pdf (229 pages). */
-window.PDF_PAGES = {"file":"ns1-anatomy-physiology-physics-ac-based-learning.pdf","total":229,"sec":{"N":3,"M":13,"P":20,"L":28,"R":34,"A":43,"G":51,"S":59,"W":68,"V":74,"I":82,"C":91,"K":100,"Z":108,"F":115,"D":124,"O":134,"J":143,"E":152,"H":162,"X":172,"Y":180},"card":{"N-C1":3,"N-C2":4,"N-C3":6,"N-C4":7,"N-C5":8,"N-C6":11,"M-C1":13,"M-C2":14,"M-C3":15,"M-C4":16,"M-C5":18,"P-C1":20,"P-C2":21,"P-C3":23,"P-C4":24,"P-C5":27,"L-C1":28,"L-C2":29,"L-C3":30,"L-C4":31,"L-C5":33,"R-C1":34,"R-C2":35,"R-C3":36,"R-C4":38,"R-C5":40,"R-C6":41,"A-C1":43,"A-C2":44,"A-C3":45,"A-C4":46,"A-C5":47,"A-C6":48,"G-C1":51,"G-C2":53,"G-C3":55,"G-C4":56,"G-C5":57,"S-C1":59,"S-C2":60,"S-C3":61,"S-C4":62,"S-C5":64,"S-C6":65,"S-C7":66,"S-C8":67,"W-C1":68,"W-C2":70,"W-C3":71,"W-C4":72,"W-C5":73,"V-C1":74,"V-C2":75,"V-C3":76,"V-C4":78,"V-C5":80,"V-C6":81,"I-C1":82,"I-C2":84,"I-C3":86,"I-C4":88,"I-C5":89,"C-C1":91,"C-C2":93,"C-C3":95,"C-C4":96,"C-C5":98,"C-C6":99,"K-C1":100,"K-C2":101,"K-C3":103,"K-C4":104,"K-C5":106,"Z-C1":108,"Z-C2":110,"Z-C3":111,"Z-C4":112,"Z-C5":113,"F-C1":115,"F-C2":117,"F-C3":119,"F-C4":121,"F-C5":122,"D-C1":124,"D-C2":126,"D-C3":129,"D-C4":131,"D-C5":133,"O-C1":134,"O-C2":136,"O-C3":138,"O-C4":139,"O-C5":142,"J-C1":143,"J-C2":145,"J-C3":146,"J-C4":148,"J-C5":150,"E-C1":152,"E-C2":154,"E-C3":156,"E-C4":157,"E-C5":159,"E-C6":161,"H-C1":162,"H-C2":163,"H-C3":165,"H-C4":167,"H-C5":169,"H-C6":171,"X-C1":172,"X-C2":174,"X-C3":175,"X-C4":176,"X-C5":177,"X-C6":179,"Y-C1":180,"Y-C2":181,"Y-C3":182,"Y-C4":183,"Y-C5":184,"N1":3,"N2":3,"N3":5,"N4":5,"N5":5,"N6":5,"N7":5,"N8":5,"N9":5,"N10":6,"N11":6,"N12":6,"N13":6,"N14":7,"N15":7,"N16":9,"N17":9,"N18":9,"N19":9,"N20":9,"N21":9,"N22":9,"N23":9,"N24":10,"N25":10,"N26":10,"N27":10,"N28":10,"N29":10,"N30":10,"N31":10,"N32":10,"N33":12,"N34":12,"N35":12,"N36":12,"M1":13,"M2":13,"M3":14,"M4":14,"M5":14,"M6":15,"M7":15,"M8":15,"M9":15,"M10":15,"M11":15,"M12":17,"M13":17,"M14":17,"M15":17,"M16":17,"M17":17,"M18":17,"M19":17,"M20":17,"M21":17,"M22":19,"M23":19,"M24":19,"M25":19,"M26":19,"M27":19,"M28":19,"P1":20,"P2":20,"P3":20,"P4":20,"P5":20,"P6":20,"P7":22,"P8":22,"P9":22,"P10":22,"P11":22,"P12":22,"P13":22,"P14":22,"P15":23,"P16":23,"P17":25,"P18":25,"P19":25,"P20":25,"P21":25,"P22":25,"P23":25,"P24":25,"P25":25,"P26":25,"P27":26,"P28":26,"P29":26,"P30":26,"P31":26,"P32":26,"P33":27,"P34":27,"P35":27,"L1":28,"L2":29,"L3":30,"L4":30,"L5":32,"L6":32,"L7":32,"L8":32,"L9":33,"L10":33,"L11":33,"L12":33,"L13":33,"R1":34,"R2":34,"R3":35,"R4":35,"R5":35,"R6":35,"R7":35,"R8":37,"R9":37,"R10":37,"R11":37,"R12":37,"R13":39,"R14":39,"R15":39,"R16":39,"R17":39,"R18":39,"R19":39,"R20":39,"R21":39,"R22":40,"R23":40,"R24":40,"R25":42,"R26":42,"R27":42,"R28":42,"A1":43,"A2":43,"A3":43,"A4":44,"A5":44,"A6":44,"A7":44,"A8":44,"A9":45,"A10":45,"A11":46,"A12":46,"A13":46,"A14":47,"A15":47,"A16":47,"A17":49,"A18":49,"A19":49,"A20":49,"A21":49,"A22":49,"A23":49,"A24":49,"A25":49,"A26":49,"A27":50,"A28":50,"A29":50,"A30":50,"G1":52,"G2":52,"G3":52,"G4":54,"G5":54,"G6":54,"G7":55,"G8":55,"G9":55,"G10":55,"G11":55,"G12":55,"G13":56,"G14":56,"G15":58,"G16":58,"G17":58,"G18":58,"G19":58,"G20":58,"G21":58,"S1":59,"S2":59,"S3":59,"S4":59,"S5":59,"S6":60,"S7":60,"S8":60,"S9":61,"S10":61,"S11":61,"S12":63,"S13":63,"S14":63,"S15":63,"S16":63,"S17":63,"W1":69,"W2":69,"W3":69,"W4":69,"W5":69,"W6":69,"W7":69,"W8":69,"W9":70,"W10":70,"W11":71,"W12":71,"W13":71,"W14":72,"W15":72,"W16":72,"W17":72,"W18":72,"V1":75,"V2":75,"V3":75,"V4":77,"V5":77,"V6":77,"V7":77,"V8":77,"V9":79,"V10":79,"V11":79,"V12":79,"V13":79,"V14":80,"V15":80,"V16":80,"I1":83,"I2":83,"I3":83,"I4":85,"I5":85,"I6":85,"I7":85,"I8":85,"I9":85,"I10":87,"I11":87,"I12":87,"I13":87,"I14":87,"I15":87,"I16":88,"I17":88,"I18":90,"I19":90,"I20":90,"I21":90,"C1":92,"C2":92,"C3":92,"C4":92,"C5":94,"C6":94,"C7":94,"C8":94,"C9":94,"C10":94,"C11":94,"C12":94,"C13":95,"C14":95,"C15":95,"C16":97,"C17":97,"C18":97,"C19":97,"C20":97,"C21":97,"C22":98,"C23":98,"C24":98,"C25":98,"C26":99,"C27":99,"C28":99,"K1":100,"K2":100,"K3":100,"K4":102,"K5":102,"K6":102,"K7":102,"K8":102,"K9":105,"K10":105,"K11":105,"K12":105,"K13":105,"K14":105,"K15":105,"K16":105,"K17":107,"K18":107,"K19":107,"Z1":109,"Z2":110,"Z3":110,"Z4":111,"Z5":111,"Z6":111,"Z7":111,"Z8":112,"Z9":112,"Z10":112,"Z11":112,"Z12":114,"Z13":114,"Z14":114,"Z15":114,"Z16":114,"Z17":114,"F1":116,"F2":116,"F3":116,"F4":116,"F5":116,"F6":116,"F7":116,"F8":116,"F9":118,"F10":120,"F11":120,"F12":120,"F13":120,"F14":121,"F15":121,"F16":121,"F17":121,"F18":121,"F19":123,"F20":123,"F21":123,"F22":123,"F23":123,"F24":123,"F25":123,"F26":123,"D1":125,"D2":125,"D3":125,"D4":125,"D5":127,"D6":127,"D7":127,"D8":127,"D9":127,"D10":127,"D11":127,"D12":127,"D13":127,"D14":128,"D15":130,"D16":130,"D17":130,"D18":130,"D19":130,"D20":132,"D21":132,"D22":132,"D23":132,"D24":132,"D25":132,"D26":132,"D27":132,"D28":133,"D29":133,"O1":135,"O2":135,"O3":135,"O4":135,"O5":135,"O6":137,"O7":137,"O8":137,"O9":137,"O10":137,"O11":137,"O12":138,"O13":138,"O14":138,"O15":138,"O16":140,"O17":140,"O18":140,"O19":140,"O20":140,"O21":140,"O22":140,"O23":140,"O24":141,"O25":141,"O26":141,"O27":141,"O28":141,"O29":141,"O30":141,"O31":141,"O32":141,"O33":142,"O34":142,"J1":144,"J2":144,"J3":144,"J4":144,"J5":144,"J6":144,"J7":145,"J8":145,"J9":147,"J10":147,"J11":147,"J12":147,"J13":147,"J14":147,"J15":147,"J16":149,"J17":149,"J18":149,"J19":149,"J20":149,"J21":149,"J22":151,"J23":151,"J24":151,"J25":151,"J26":151,"J27":151,"J28":151,"J29":151,"J30":151,"E1":153,"E2":153,"E3":153,"E4":153,"E5":153,"E6":153,"E7":155,"E8":155,"E9":155,"E10":155,"E11":155,"E12":155,"E13":155,"E14":155,"E15":156,"E16":158,"E17":158,"E18":158,"E19":158,"E20":158,"E21":160,"E22":160,"E23":160,"E24":160,"E25":160,"E26":161,"E27":161,"E28":161,"H1":162,"H2":164,"H3":164,"H4":164,"H5":164,"H6":164,"H7":164,"H8":164,"H9":164,"H10":164,"H11":166,"H12":166,"H13":166,"H14":166,"H15":168,"H16":168,"H17":168,"H18":168,"H19":168,"H20":168,"H21":168,"H22":170,"H23":170,"H24":170,"H25":170,"H26":170,"H27":170,"H28":171,"H29":171,"H30":171,"H31":171,"X1":173,"X2":173,"X3":174,"X4":174,"X5":174,"X6":175,"X7":176,"X8":176,"X9":176,"X10":176,"X11":176,"X12":178,"X13":178,"X14":178,"X15":179,"X16":179,"X17":179,"X18":179,"Y1":180,"Y2":181,"Y3":181,"Y4":183,"Y5":184,"Y6":184}};
+/* Generated by tools/pdf-pages.js from ns1-anatomy-physiology-physics-ac-based-learning.pdf (245 pages). */
+window.PDF_PAGES = {"file":"ns1-anatomy-physiology-physics-ac-based-learning.pdf","total":245,"sec":{"N":3,"M":13,"P":20,"L":28,"R":34,"A":43,"G":51,"S":59,"W":68,"V":74,"I":82,"C":91,"K":100,"Z":108,"F":115,"D":124,"O":134,"J":143,"E":152,"H":162,"X":172,"Y":180,"T":185},"card":{"N-C1":3,"N-C2":4,"N-C3":6,"N-C4":7,"N-C5":8,"N-C6":11,"M-C1":13,"M-C2":14,"M-C3":15,"M-C4":16,"M-C5":18,"P-C1":20,"P-C2":21,"P-C3":23,"P-C4":24,"P-C5":27,"L-C1":28,"L-C2":29,"L-C3":30,"L-C4":31,"L-C5":33,"R-C1":34,"R-C2":35,"R-C3":36,"R-C4":38,"R-C5":40,"R-C6":41,"A-C1":43,"A-C2":44,"A-C3":45,"A-C4":46,"A-C5":47,"A-C6":48,"G-C1":51,"G-C2":53,"G-C3":55,"G-C4":56,"G-C5":57,"S-C1":59,"S-C2":60,"S-C3":61,"S-C4":62,"S-C5":64,"S-C6":65,"S-C7":66,"S-C8":67,"W-C1":68,"W-C2":70,"W-C3":71,"W-C4":72,"W-C5":73,"V-C1":74,"V-C2":75,"V-C3":76,"V-C4":78,"V-C5":80,"V-C6":81,"I-C1":82,"I-C2":84,"I-C3":86,"I-C4":88,"I-C5":89,"C-C1":91,"C-C2":93,"C-C3":95,"C-C4":96,"C-C5":98,"C-C6":99,"K-C1":100,"K-C2":101,"K-C3":103,"K-C4":104,"K-C5":106,"Z-C1":108,"Z-C2":110,"Z-C3":111,"Z-C4":112,"Z-C5":113,"F-C1":115,"F-C2":117,"F-C3":119,"F-C4":121,"F-C5":122,"D-C1":124,"D-C2":126,"D-C3":129,"D-C4":131,"D-C5":133,"O-C1":134,"O-C2":136,"O-C3":138,"O-C4":139,"O-C5":142,"J-C1":143,"J-C2":145,"J-C3":146,"J-C4":148,"J-C5":150,"E-C1":152,"E-C2":154,"E-C3":156,"E-C4":157,"E-C5":159,"E-C6":161,"H-C1":162,"H-C2":163,"H-C3":165,"H-C4":167,"H-C5":169,"H-C6":171,"X-C1":172,"X-C2":174,"X-C3":175,"X-C4":176,"X-C5":177,"X-C6":179,"Y-C1":180,"Y-C2":181,"Y-C3":182,"Y-C4":183,"Y-C5":184,"T-C1":185,"T-C2":187,"T-C3":188,"T-C4":190,"T-C5":192,"T-C6":193,"T-C7":195,"T-C8":197,"N1":3,"N2":3,"N3":5,"N4":5,"N5":5,"N6":5,"N7":5,"N8":5,"N9":5,"N10":6,"N11":6,"N12":6,"N13":6,"N14":7,"N15":7,"N16":9,"N17":9,"N18":9,"N19":9,"N20":9,"N21":9,"N22":9,"N23":9,"N24":10,"N25":10,"N26":10,"N27":10,"N28":10,"N29":10,"N30":10,"N31":10,"N32":10,"N33":12,"N34":12,"N35":12,"N36":12,"M1":13,"M2":13,"M3":14,"M4":14,"M5":14,"M6":15,"M7":15,"M8":15,"M9":15,"M10":15,"M11":15,"M12":17,"M13":17,"M14":17,"M15":17,"M16":17,"M17":17,"M18":17,"M19":17,"M20":17,"M21":17,"M22":19,"M23":19,"M24":19,"M25":19,"M26":19,"M27":19,"M28":19,"P1":20,"P2":20,"P3":20,"P4":20,"P5":20,"P6":20,"P7":22,"P8":22,"P9":22,"P10":22,"P11":22,"P12":22,"P13":22,"P14":22,"P15":23,"P16":23,"P17":25,"P18":25,"P19":25,"P20":25,"P21":25,"P22":25,"P23":25,"P24":25,"P25":25,"P26":25,"P27":26,"P28":26,"P29":26,"P30":26,"P31":26,"P32":26,"P33":27,"P34":27,"P35":27,"L1":28,"L2":29,"L3":30,"L4":30,"L5":32,"L6":32,"L7":32,"L8":32,"L9":33,"L10":33,"L11":33,"L12":33,"L13":33,"R1":34,"R2":34,"R3":35,"R4":35,"R5":35,"R6":35,"R7":35,"R8":37,"R9":37,"R10":37,"R11":37,"R12":37,"R13":39,"R14":39,"R15":39,"R16":39,"R17":39,"R18":39,"R19":39,"R20":39,"R21":39,"R22":40,"R23":40,"R24":40,"R25":42,"R26":42,"R27":42,"R28":42,"A1":43,"A2":43,"A3":43,"A4":44,"A5":44,"A6":44,"A7":44,"A8":44,"A9":45,"A10":45,"A11":46,"A12":46,"A13":46,"A14":47,"A15":47,"A16":47,"A17":49,"A18":49,"A19":49,"A20":49,"A21":49,"A22":49,"A23":49,"A24":49,"A25":49,"A26":49,"A27":50,"A28":50,"A29":50,"A30":50,"G1":52,"G2":52,"G3":52,"G4":54,"G5":54,"G6":54,"G7":55,"G8":55,"G9":55,"G10":55,"G11":55,"G12":55,"G13":56,"G14":56,"G15":58,"G16":58,"G17":58,"G18":58,"G19":58,"G20":58,"G21":58,"S1":59,"S2":59,"S3":59,"S4":59,"S5":59,"S6":60,"S7":60,"S8":60,"S9":61,"S10":61,"S11":61,"S12":63,"S13":63,"S14":63,"S15":63,"S16":63,"S17":63,"W1":69,"W2":69,"W3":69,"W4":69,"W5":69,"W6":69,"W7":69,"W8":69,"W9":70,"W10":70,"W11":71,"W12":71,"W13":71,"W14":72,"W15":72,"W16":72,"W17":72,"W18":72,"V1":75,"V2":75,"V3":75,"V4":77,"V5":77,"V6":77,"V7":77,"V8":77,"V9":79,"V10":79,"V11":79,"V12":79,"V13":79,"V14":80,"V15":80,"V16":80,"I1":83,"I2":83,"I3":83,"I4":85,"I5":85,"I6":85,"I7":85,"I8":85,"I9":85,"I10":87,"I11":87,"I12":87,"I13":87,"I14":87,"I15":87,"I16":88,"I17":88,"I18":90,"I19":90,"I20":90,"I21":90,"C1":92,"C2":92,"C3":92,"C4":92,"C5":94,"C6":94,"C7":94,"C8":94,"C9":94,"C10":94,"C11":94,"C12":94,"C13":95,"C14":95,"C15":95,"C16":97,"C17":97,"C18":97,"C19":97,"C20":97,"C21":97,"C22":98,"C23":98,"C24":98,"C25":98,"C26":99,"C27":99,"C28":99,"K1":100,"K2":100,"K3":100,"K4":102,"K5":102,"K6":102,"K7":102,"K8":102,"K9":105,"K10":105,"K11":105,"K12":105,"K13":105,"K14":105,"K15":105,"K16":105,"K17":107,"K18":107,"K19":107,"Z1":109,"Z2":110,"Z3":110,"Z4":111,"Z5":111,"Z6":111,"Z7":111,"Z8":112,"Z9":112,"Z10":112,"Z11":112,"Z12":114,"Z13":114,"Z14":114,"Z15":114,"Z16":114,"Z17":114,"F1":116,"F2":116,"F3":116,"F4":116,"F5":116,"F6":116,"F7":116,"F8":116,"F9":118,"F10":120,"F11":120,"F12":120,"F13":120,"F14":121,"F15":121,"F16":121,"F17":121,"F18":121,"F19":123,"F20":123,"F21":123,"F22":123,"F23":123,"F24":123,"F25":123,"F26":123,"D1":125,"D2":125,"D3":125,"D4":125,"D5":127,"D6":127,"D7":127,"D8":127,"D9":127,"D10":127,"D11":127,"D12":127,"D13":127,"D14":128,"D15":130,"D16":130,"D17":130,"D18":130,"D19":130,"D20":132,"D21":132,"D22":132,"D23":132,"D24":132,"D25":132,"D26":132,"D27":132,"D28":133,"D29":133,"O1":135,"O2":135,"O3":135,"O4":135,"O5":135,"O6":137,"O7":137,"O8":137,"O9":137,"O10":137,"O11":137,"O12":138,"O13":138,"O14":138,"O15":138,"O16":140,"O17":140,"O18":140,"O19":140,"O20":140,"O21":140,"O22":140,"O23":140,"O24":141,"O25":141,"O26":141,"O27":141,"O28":141,"O29":141,"O30":141,"O31":141,"O32":141,"O33":142,"O34":142,"J1":144,"J2":144,"J3":144,"J4":144,"J5":144,"J6":144,"J7":145,"J8":145,"J9":147,"J10":147,"J11":147,"J12":147,"J13":147,"J14":147,"J15":147,"J16":149,"J17":149,"J18":149,"J19":149,"J20":149,"J21":149,"J22":151,"J23":151,"J24":151,"J25":151,"J26":151,"J27":151,"J28":151,"J29":151,"J30":151,"E1":153,"E2":153,"E3":153,"E4":153,"E5":153,"E6":153,"E7":155,"E8":155,"E9":155,"E10":155,"E11":155,"E12":155,"E13":155,"E14":155,"E15":156,"E16":158,"E17":158,"E18":158,"E19":158,"E20":158,"E21":160,"E22":160,"E23":160,"E24":160,"E25":160,"E26":161,"E27":161,"E28":161,"H1":162,"H2":164,"H3":164,"H4":164,"H5":164,"H6":164,"H7":164,"H8":164,"H9":164,"H10":164,"H11":166,"H12":166,"H13":166,"H14":166,"H15":168,"H16":168,"H17":168,"H18":168,"H19":168,"H20":168,"H21":168,"H22":170,"H23":170,"H24":170,"H25":170,"H26":170,"H27":170,"H28":171,"H29":171,"H30":171,"H31":171,"X1":173,"X2":173,"X3":174,"X4":174,"X5":174,"X6":175,"X7":176,"X8":176,"X9":176,"X10":176,"X11":176,"X12":178,"X13":178,"X14":178,"X15":179,"X16":179,"X17":179,"X18":179,"Y1":180,"Y2":181,"Y3":181,"Y4":183,"Y5":184,"Y6":184,"T1":186,"T2":186,"T3":186,"T4":187,"T5":187,"T6":187,"T7":189,"T8":189,"T9":191,"T10":191,"T11":191,"T12":192,"T13":192,"T14":194,"T15":194,"T16":196,"T17":196,"T18":196,"T19":198,"T20":198}};
 
 /* Interactive flowcharts on concept cards: a card places <div class="flowx" data-flow="nmj"></div> (P-C4),
    "horner" (G-C1), "facial" (X-C5) or "audio" (S-C6); this file fills it in both decks (a MutationObserver

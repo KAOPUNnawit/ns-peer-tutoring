@@ -7,7 +7,7 @@ window.TUTOR_SCRIPT = {
     ["Video 3", ["S", "W"], "Physics of sound, hearing, audiograms and the vestibular system; light and lasers in medicine.", "30&#8211;40 min"],
     ["Video 4", ["V", "I", "C", "K", "Z"], "Back and vertebral column, spine imaging, spinal cord and peripheral nerve, skull and foramina, scalp, meninges and intracranial bleeds.", "50&#8211;60 min"],
     ["Video 5", ["F", "D", "O", "J"], "Superficial face and neck, deep face and V3, oral cavity and pharynx, deep neck.", "40&#8211;50 min"],
-    ["Video 6", ["E", "H", "X", "Y"], "Eye and orbit, ear, ANS of head and neck with CN III, VII, IX, and the two SGD cases.", "45&#8211;55 min"]
+    ["Video 6", ["E", "H", "X", "Y", "T"], "Eye and orbit, ear, ANS of head and neck with CN III, VII, IX, the two SGD cases, and head and neck imaging.", "55&#8211;65 min"]
   ],
   sec: {}
 };
@@ -290,6 +290,24 @@ sec_('Y', 'Video 6', '10&#8211;12 min', 'Two cases tie the block together: find 
   'Y-C3': 'Know which test is sensitive and which is specific, then when to operate.',
   'Y-C4': 'The eye gives the system, the neck injury gives the neuron and the vessel.',
   'Y-C5': 'The light reflex runs on parasympathetics, so Horner leaves it intact.'
+});
+sec_('T', 'Video 6', '10&#8211;12 min', 'Ask two questions of every picture, which modality and which plane, then walk the anatomy from the skull down to the larynx.', [
+  '<b>Modalities</b>: plain film for fractures, foreign bodies and sinus screening; CT for bone, skull base, temporal bone and sinuses; MRI for soft tissue and the optic pathway.',
+  '<b>Skull views</b>: Caldwell (PA 15°) frontal sinus and orbit; Towne (AP 30°) occiput and mandible; Water’s (chin up) face and maxillary sinuses.',
+  '<b>Skull film</b>: sella with the tuberculum in front, the dorsum behind, the sphenoid sinus underneath and the clivus sloping down.',
+  '<b>Orbit</b>: roof frontal, medial ethmoid (lamina papyracea), floor maxilla, lateral zygomatic and greater wing; optic canal in the lesser wing.',
+  '<b>Temporal bone</b>: the petrous pyramid holds the middle ear, inner ear and internal auditory canal; epi-, meso- and hypotympanum; read it on bone-window CT.',
+  '<b>Sinuses</b>: CT is best; the ostiomeatal unit drains the frontal, anterior ethmoidal and maxillary sinuses.',
+  '<b>Pharynx and larynx</b>: Rosenmüller fossa behind the torus in the nasopharynx; pyriform sinus in the hypopharynx; false fold, ventricle, true fold.'
+], {
+  'T-C1': 'Each special view tilts the beam or the chin to throw dense bone out of the way of one region.',
+  'T-C2': 'CT for bone and speed, MRI for soft tissue and no radiation; one CT scan can be windowed, re-sliced or rendered in 3D.',
+  'T-C3': 'On the side view, find the sella first: front wall, back wall, sinus underneath, clivus behind.',
+  'T-C4': 'Name each wall with its bone and its neighbour; the thin ones are where infection and fractures get through.',
+  'T-C5': 'Read the temporal bone from outside in: canal, middle ear, inner ear, nerve canal.',
+  'T-C6': 'Plain films only screen; CT shows the drain where three sinuses meet.',
+  'T-C7': 'Three floors of the pharynx, each with one landmark to remember.',
+  'T-C8': 'False fold, air slit, true fold: the true cord is the one below the slit.'
 });
 sec_('S', 'Video 3', '15&#8211;20 min', 'Physics first, then the ear as an amplifier, then reading the audiogram, then balance.', [
   '<b>Frequency</b>: f = 1/period; 20–20,000 Hz, best 1000–4000.',
@@ -602,4 +620,14 @@ sayQ('Y', {
   Y4: 'Watch the trap on Horner signs: losing sympathetic vasoconstrictors actually causes facial vasodilation, and the eye looks sunken—enophthalmos, never exophthalmos.',
   Y5: 'Horner cuts the sympathetic dilator, leaving CN II and parasympathetic CN III untouched—so the direct light reflex stays completely intact.',
   Y6: 'Light in the right eye: right optic nerve carries the signal in, and the right oculomotor nerve drives the direct constriction.'
+});
+sayQ('T', {
+  T1: 'Maxillary sinuses and the face: chin up, so that is Water’s view.',
+  T4: 'Bone around the orbit, the skull base and the ear means CT.',
+  T5: 'MRI wins on soft tissue and radiation, and loses on time, cost and pacemakers.',
+  T8: 'Right under the pituitary fossa sits the sphenoid sinus.',
+  T9: 'Paper-thin medial wall: the lamina papyracea of the ethmoid.',
+  T14: 'Frontal, anterior ethmoidal and maxillary share one drain; posterior ethmoid and sphenoid do not.',
+  T16: 'Rosenmüller fossa hides behind the torus tubarius, high in the nasopharynx.',
+  T19: 'The air slit between the two folds is the ventricle; the true cord is below it.'
 });

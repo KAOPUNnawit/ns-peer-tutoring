@@ -33,7 +33,8 @@ window.CVS = {
     ear: 'Ear slides',
     anshn: 'ANS of head &amp; neck slides',
     sound: 'Physics of sound &amp; hearing 2026 slides',
-    sgd: 'SGD wrap-up slides'
+    sgd: 'SGD wrap-up slides',
+    hnimg: 'H&amp;N imaging slides'
   },
 
   cloze: function (h) { return String(h).replace(/\{\{([\s\S]*?)\}\}/g, '<span class="cz">$1</span>'); },

@@ -1,3 +1,5 @@
+/* One fact per line: 'Head:\n- point\n- point' -> the head, then a nested list (build.py subpts() does the same for card text). */
+function subPts(h) { var p = String(h).split('\n- '); return p.length < 2 ? p[0] : p[0] + '<ul class="sub">' + p.slice(1).map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'; }
 /* NS I & RS I Anatomy 101 — one renderer for the student deck and the tutor deck (MODE set by the page). */
 (function () {
   'use strict';
@@ -39,7 +41,7 @@
   function tnotes(it) {
     var h = '';
     if (TUTOR && (it.say || it.say_th)) h += '<div class="saybox"><div class="tp-head">พูดในวิดีโอ · SAY</div>' + (it.say ? '<p>' + esc(it.say) + '</p>' : '') + (it.say_th ? '<p class="say-th">' + esc(it.say_th) + '</p>' : '') + '</div>';
-    if (TUTOR && it.tn && it.tn.length) h += '<div class="tnotes"><div class="tn-head">โน้ตผู้สอน · tutor notes</div><ul>' + it.tn.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>';
+    if (TUTOR && it.tn && it.tn.length) h += '<div class="tnotes"><div class="tn-head">โน้ตผู้สอน · tutor notes</div><ul>' + it.tn.map(function (x) { return '<li>' + subPts(x) + '</li>'; }).join('') + '</ul></div>';
     return h;
   }
 

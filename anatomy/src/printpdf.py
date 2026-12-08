@@ -90,7 +90,8 @@ ul.lt-pts { margin: 1mm 0 2mm; padding-left: 5mm; }
 ul.lt-pts li { margin: .8mm 0; }
 .lt-chain { background: #f3f5f8; border-left: 1.2mm solid #2f5d8a; padding: 1.4mm 3mm; margin: 2mm 0; }
 .lt-trap { background: #fbf1f2; border-left: 1.2mm solid #8f1d2c; padding: 1.4mm 3mm; margin: 2mm 0; }
-.lt-trap::before { content: "Trap · "; font-weight: 600; color: #8f1d2c; }
+.lt-trap::before { content: "Trap: "; font-weight: 600; color: #8f1d2c; }
+ul.sub { margin: .6mm 0 0; padding-left: 5mm; list-style: disc; } li > ul.sub { list-style: circle; } .lt-chain > ul.sub:first-child, .lt-trap > ul.sub:first-child, td > ul.sub:first-child { margin-top: 0; }
 .lt-h { font-weight: 600; margin: 3mm 0 1mm; color: #2f5d8a; }
 .eqn { font-weight: 500; background: #f6f3ea; padding: 1.4mm 3mm; margin: 2mm 0; border-radius: 1mm; }
 table.lt-tbl { border-collapse: collapse; width: 100%; margin: 2mm 0; font-size: 9.6pt; }

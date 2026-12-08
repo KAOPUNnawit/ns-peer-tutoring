@@ -35,10 +35,10 @@ Segmental veins | vertebral, intercostal, lumbar
 
 F('vert-a', 'Vertebral artery: four parts', [('out', '''
 Subclavian a. (1st part)
-  *V1 · pre-foraminal | runs up to the C6 transverse foramen
-    *V2 · foraminal | transverse foramina C6–C1
-      *V3 · atlantic | groove on the posterior arch of atlas, suboccipital triangle
-        *V4 · intracranial | pierces dura, foramen magnum
+  *V1: pre-foraminal | runs up to the C6 transverse foramen
+    *V2: foraminal | transverse foramina C6–C1
+      *V3: atlantic | groove on the posterior arch of atlas, suboccipital triangle
+        *V4: intracranial | pierces dura, foramen magnum
           PICA + spinal aa.
           *Basilar a. | joins the other vertebral at the pons
 ''')], kind='a', orient='v',
@@ -320,17 +320,17 @@ F('maxa', 'Maxillary artery: three parts', [('out', '''
 External carotid a. | behind the neck of the mandible
   Superficial temporal a.
   *Maxillary a.
-    *1st part · mandibular | behind lateral pterygoid
+    *1st part: mandibular | behind lateral pterygoid
       Deep auricular + anterior tympanic
       *Middle meningeal a. | foramen spinosum
       Accessory meningeal a. | foramen ovale
       *Inferior alveolar a. | mandibular foramen → mental a.
-    *2nd part · pterygoid | on lateral pterygoid
+    *2nd part: pterygoid | on lateral pterygoid
       Masseteric | mandibular notch
       Deep temporal
       Pterygoid branches
       Buccal
-    *3rd part · pterygopalatine | into the pterygopalatine fossa
+    *3rd part: pterygopalatine | into the pterygopalatine fossa
       Posterior superior alveolar
       Infra-orbital | → middle + anterior superior alveolar
       Descending palatine | → greater + lesser palatine
@@ -405,12 +405,12 @@ Superior salivatory nucleus {t}
 F('tongue-n', 'Nerves of the tongue', [('out', '''
 Mandibular n. (V3)
   *Lingual n. #ln
-    *General sensation · anterior 2/3 {t}
+    *General sensation: anterior 2/3 {t}
 Facial n. (VII)
   *Chorda tympani #ct | travels in the lingual n.
-    *Taste · anterior 2/3 {t}
+    *Taste: anterior 2/3 {t}
 *Glossopharyngeal n. (IX)
-  *Sensation + taste · posterior 1/3 {t}
+  *Sensation + taste: posterior 1/3 {t}
 Vagus n. (X)
   Internal laryngeal n.
     Root near the epiglottis (vallecula) {t}
@@ -460,7 +460,7 @@ Mandibular n. (V3)
 
 # ===================================================================== NS I · N deep neck
 F('carotid', 'Common carotid and the external carotid branches', [('out', '''
-*Common carotid a. | R: brachiocephalic trunk · L: aortic arch
+*Common carotid a. | R: brachiocephalic trunk; L: aortic arch
   *Internal carotid a. | NO branches in the neck → carotid canal
   *External carotid a. | at upper border of thyroid cartilage (C4)
     *Superior thyroid a. | 1st, anterior
@@ -485,7 +485,7 @@ F('arch', 'Aortic arch: three branches', [('out', '''
   th='Aortic arch ให้ 3 แขนง: brachiocephalic trunk (มีเฉพาะขวา แตกเป็น right CCA + right subclavian), left CCA, left subclavian — ไม่มี left brachiocephalic artery')
 
 F('subclavian', 'Subclavian artery: three parts, six branches', [('out', '''
-*Subclavian a. | R: brachiocephalic trunk · L: aortic arch
+*Subclavian a. | R: brachiocephalic trunk; L: aortic arch
   *Vertebral a. | 1st part → C6 transverse foramen
   Internal thoracic a. | 1st part, down behind the costal cartilages
   *Thyrocervical trunk | 1st part, at the edge of anterior scalene
@@ -520,7 +520,7 @@ F('vagus', 'Vagus nerve (X) in the neck', [('out', '''
     *Internal laryngeal n. | pierces thyrohyoid membrane; sensory above the vocal folds
     *External laryngeal n. | with superior thyroid a.; cricothyroid
   Cervical cardiac branches
-  *Recurrent laryngeal n. | R: under subclavian a. · L: under aortic arch
+  *Recurrent laryngeal n. | R: under subclavian a.; L: under aortic arch
     *Inferior laryngeal n. | tracheo-oesophageal groove
       All intrinsic laryngeal muscles except cricothyroid {t}
       Sensation below the vocal folds {t}
@@ -702,7 +702,7 @@ F('larynx-nv', 'Nerves and arteries of the larynx (thyroidectomy map)', [('out',
   *Superior laryngeal n. {n}
     *Internal laryngeal n. {n} #iln | sensory above the vocal folds; pierces the thyrohyoid membrane with the superior laryngeal a.
     *External laryngeal n. {n} #eln | motor: cricothyroid only; runs with the superior thyroid a.
-  *Recurrent laryngeal n. {n} #rln | R: subclavian · L: aortic arch; crosses the inferior thyroid a.
+  *Recurrent laryngeal n. {n} #rln | R: subclavian; L: aortic arch; crosses the inferior thyroid a.
     *Inferior laryngeal n. {n} | all other intrinsic mm.; sensory below the folds
 External carotid a.
   *Superior thyroid a. #sta | runs with the external laryngeal n.
@@ -759,7 +759,7 @@ Thoracic spinal nerve T1–T11
     Collateral branch | upper border of the rib below
     *Lateral cutaneous branch | mid-axillary line
     *Anterior cutaneous branch | beside the sternum
-    T1 → brachial plexus · T7–T11 → abdominal wall {t}
+    T1 → brachial plexus, T7–T11 → abdominal wall {t}
 ''')], kind='n',
   th='Intercostal nerve คือ ventral ramus ของ T1-T11 วิ่งใน costal groove ใต้ artery และ vein (VAN) ระหว่าง internal กับ innermost intercostal ให้กิ่งกล้ามเนื้อ collateral branch และ lateral/anterior cutaneous branches เป็น dermatome — nerve block ฉีดที่ขอบล่างซี่โครง')
 
@@ -776,13 +776,13 @@ Lower 6 intercostal + subcostal nn.
 
 F('diaph-open', 'Openings of the diaphragm and what passes', [('out', '''
 Diaphragm {t}
-  *Caval opening · T8 {o} | central tendon
+  *Caval opening: T8 {o} | central tendon
     Inferior vena cava {v}
     Branches of the right phrenic n. {n}
-  *Oesophageal hiatus · T10 {o} | right crus sling
+  *Oesophageal hiatus: T10 {o} | right crus sling
     Oesophagus {t}
     Anterior + posterior vagal trunks {n}
-  *Aortic hiatus · T12 {o} | behind the median arcuate ligament
+  *Aortic hiatus: T12 {o} | behind the median arcuate ligament
     Aorta {a}
     Thoracic duct {l}
     Azygos v. {v}
@@ -828,18 +828,18 @@ F('bronchi', 'Bronchial tree: lobar and segmental bronchi', [('out', '''
 *Trachea | C6 → sternal angle (T4/5)
   *Right main bronchus | wider, shorter, more vertical
     *Right superior lobar (eparterial) | above the pulmonary a.
-      Apical · posterior · anterior
+      Apical, posterior, anterior
     *Bronchus intermedius
       Middle lobar
-        Lateral · medial
+        Lateral, medial
       Right inferior lobar
-        Superior · 4 basal (medial, anterior, lateral, posterior)
+        Superior, 4 basal (medial, anterior, lateral, posterior)
   Left main bronchus | under the aortic arch
     Left superior lobar
-      Upper division: apicoposterior · anterior
+      Upper division: apicoposterior, anterior
       *Lingular: superior + inferior lingular
     Left inferior lobar
-      Superior · 3 basal (anteromedial, lateral, posterior)
+      Superior, 3 basal (anteromedial, lateral, posterior)
 ''')], kind='r',
   th='Trachea แยกที่ sternal angle: ขวามี superior lobar (eparterial) กับ bronchus intermedius ที่แยกเป็น middle และ inferior lobar → 10 segments; ซ้ายมี superior lobar (มี lingular) กับ inferior lobar → 8 segments เพราะ apicoposterior และ anteromedial basal รวมกัน')
 
@@ -862,7 +862,7 @@ F('thorax-n', 'Nerves of the thorax: phrenic, vagus, sympathetic', [('out', '''
   Left recurrent laryngeal n. | hooks under the aortic arch
   Cardiac plexus
   *Pulmonary plexus #pp | on the lung root
-    Bronchial muscle + glands {t} | vagus: constrict, secrete · sympathetic: dilate
+    Bronchial muscle + glands {t} | vagus: constrict, secrete; sympathetic: dilate
   Oesophageal plexus
     Anterior + posterior vagal trunks | oesophageal hiatus (T10)
 *Thoracic sympathetic trunk | on the heads of the ribs

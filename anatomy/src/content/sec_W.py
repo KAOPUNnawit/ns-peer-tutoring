@@ -7,10 +7,10 @@ SEC = dict(id='W', course='RS I', short='Thoracic wall', title='Thoracic wall & 
 
 CARDS = [
  dict(id='W-C1', core=True, title='Sternum and ribs', figs=[('rs2_thorax',3),('rs2_thorax',4),('rs2_thorax',5),('rs2_thorax',6),('tb','p2_028')],
-  pts=['- Sternum: {{manubrium}} (clavicle + 1st rib) · {{sternal angle}} (manubriosternal joint, 2nd rib) · body · xiphoid process (xiphisternal joint)',
-       '- 12 pairs: true ribs {{1-7}} (own costal cartilage to sternum) · false 8-12 · floating {{11-12}}',
-       '- Typical rib {{3-9}}: head (crest, 2 articular facets) · neck · tubercle · shaft with angle and {{costal groove}} on the lower inner border',
-       '- Joints: head ↔ vertebral bodies (demifacets, same number + one above) · {{tubercle ↔ transverse process}} · costal cartilage ↔ sternum',
+  pts=['- Sternum:\n- {{manubrium}} (clavicle + 1st rib)\n- {{sternal angle}} (manubriosternal joint, 2nd rib)\n- body\n- xiphoid process (xiphisternal joint)',
+       '- 12 pairs:\n- true ribs {{1-7}} (own costal cartilage to sternum)\n- false 8-12\n- floating {{11-12}}',
+       '- Typical rib {{3-9}}:\n- head (crest, 2 articular facets)\n- neck\n- tubercle\n- shaft with angle and {{costal groove}} on the lower inner border',
+       '- Joints:\n- head ↔ vertebral bodies (demifacets, same number + one above)\n- {{tubercle ↔ transverse process}}\n- costal cartilage ↔ sternum',
        '! Count ribs from the sternal angle: the 2nd costal cartilage joins there'],
   th='กระดูกอกมี manubrium (ต่อกับ clavicle และซี่โครงที่ 1), sternal angle (ข้อต่อ manubrium กับ body ซี่โครงที่ 2 มาเกาะ), body และ xiphoid. ซี่โครง 12 คู่: true rib 1-7, false rib 8-12, floating rib 11-12. Typical rib (3-9) มี head (crest และ articular facets), neck, tubercle, shaft และ costal groove ที่ขอบล่างด้านใน. Head ต่อกับตัวกระดูกสันหลัง (demifacet) tubercle ต่อกับ transverse process',
   tn=['AC76 #12, AC79 #9-10, AC80 #17-18, AC81 #6-7: manubrium, sternal angle, body, ซี่โครงที่ 3 — ออกทุกปี', 'เทคนิค: หา sternal angle → ซี่ที่ 2 → นับลงไปซี่ที่ 3'],

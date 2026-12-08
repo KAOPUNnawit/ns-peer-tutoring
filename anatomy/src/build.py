@@ -90,10 +90,14 @@ for l in open(f'{W}/rohen/legends.txt'):
             if q: LEG.setdefault(cur, {})[int(q.group(1))] = q.group(2)
 
 # ---------- text ----------
+def subpts(t):
+    """One fact per line: 'Head:\n- point\n- point' -> the head, then a nested list. Never join facts with ' · '."""
+    p = t.split('\n- ')
+    return p[0] if len(p) < 2 else p[0] + '<ul class="sub">' + ''.join(f'<li>{x}</li>' for x in p[1:]) + '</ul>'
 def inl(t):
     t = html.escape(str(t), quote=False)
     t = re.sub(r'\{\{(.+?)\}\}', r'<span class="cz">\1</span>', t)
-    return re.sub(r'(→|↔|←)', r'<span class="lt-ar">\1</span>', t)
+    return subpts(re.sub(r'(→|↔|←)', r'<span class="lt-ar">\1</span>', t))
 def lite(lines):
     out, ul, tb = [], None, None
     def flush():
@@ -109,13 +113,13 @@ def lite(lines):
             ul = (ul or []) + [f'<li>{inl(b[2:])}</li>']; continue
         if b.startswith('|'):
             if ul: flush()
-            tb = (tb or []) + [[c.strip() for c in b.strip().strip('|').split('|')]]; continue
+            tb = (tb or []) + [[c.strip(' ') for c in b.strip().strip('|').split('|')]]; continue
         flush()
-        if b.startswith('> '): out.append(f'<p class="lt-chain">{inl(b[2:])}</p>')
+        if b.startswith('> '): out.append(f'<div class="lt-chain">{inl(b[2:])}</div>')
         elif b.startswith('## '): out.append(f'<p class="lt-h">{inl(b[3:])}</p>')
-        elif b.startswith('! '): out.append(f'<p class="lt-trap">{inl(b[2:])}</p>')
+        elif b.startswith('! '): out.append(f'<div class="lt-trap">{inl(b[2:])}</div>')
         elif b.startswith('= '): out.append(f'<div class="eqn">{inl(b[2:])}</div>')
-        else: out.append(f'<p class="lt-p">{inl(b)}</p>')
+        else: out.append(f'<div class="lt-p">{inl(b)}</div>')
     flush()
     return ''.join(out)
 def ts(s): s = int(s); return f'{s // 60:02d}:{s % 60:02d}'

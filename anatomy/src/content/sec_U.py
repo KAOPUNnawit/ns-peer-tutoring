@@ -31,7 +31,7 @@ CARDS = [
   say='The maxillary sinus roof is the orbital floor; the sphenoid sinus is the doorway to the pituitary.'),
  dict(id='U-C4', core=True, title='Arteries, epistaxis and nerves of the nose', figs=[('rs1_urt_slide',16),('tb','p1_015'),('rs1_urt_slide',17),('tb','p1_067')],
   pts=['- {{Kiesselbach (Little) area}}: anterior part of the septum where 4-5 arteries anastomose → most nosebleeds',
-       '= Kiesselbach: anterior + posterior ethmoidal (ophthalmic) · {{sphenopalatine}} + greater palatine (maxillary) · septal branch of superior labial (facial)',
+       '- Kiesselbach:\n- anterior + posterior ethmoidal (ophthalmic)\n- {{sphenopalatine}} + greater palatine (maxillary)\n- septal branch of superior labial (facial)',
        '- Smell: olfactory nerves (CN I) through the cribriform plate',
        '- General sensation: V1 (anterior ethmoidal, external nasal) front + roof; {{V2}} (nasopalatine, posterior lateral nasal, greater palatine) most of the cavity',
        '! HSV-1 cold sores of lip/nostril can reach the brain along CN I or V → herpes simplex encephalitis'],
